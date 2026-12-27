@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résumé ranking lab · Katheryn Koay</title>
+<meta name="description" content="Compare skill coverage and MiniLM similarity across five roles and 15 fictional profiles.">
+<link rel="stylesheet" href="style.css"></head>
+<body><header><nav><a href="https://github.com/katherynkoay-ai-lab"><strong>KK</strong> Katheryn Koay <span>AI Lab</span></a>
+<a href="https://github.com/katherynkoay-ai-lab/ai-engineering-portfolio/tree/main/projects/intelligent-resume-parser">Case study ↗</a></nav></header>
+<main>
+<div class="kicker">APPLIED NLP &nbsp; / &nbsp; INTERACTIVE DEMO</div>
+<h1>Résumé ranking lab</h1>
+<p>Explore how skill coverage and semantic similarity change the order of 15 fictional profiles.</p>
+<div class="layout">
+<div class="controls">
+<label for="role">Target role</label><select id="role"></select>
+<p id="job"></p><div id="terms"></div>
+<hr>
+<div class="line"><label for="mix">Scoring mix</label><button id="reset">Reset</button></div>
+<div class="line legend"><span>Skills <b id="sw"></b></span><span>Meaning <b id="mw"></b></span></div>
+<input id="mix" type="range" min="0" max="100" value="60" aria-label="Skill weight in percent">
+<div class="modes"><button id="skills">Skills only</button><button id="semantic">Meaning only</button></div>
+<div class="tip" id="tip"></div>
+</div>
+<section><div class="line"><h2>Profile ranking</h2><span class="unit">POINTS / 100</span></div>
+<div id="list"></div><button id="more" aria-expanded="false">Show all 15 profiles</button>
+</section>
+<aside><div class="line"><h2>Evidence</h2><span id="code"></span></div>
+<div aria-live="polite" id="evidence"></div>
+</aside></div>
+<details><summary>How does the demo work?</summary>
+<p>The private Python pipeline extracted skills and ran all-MiniLM-L6-v2 on these fixed examples. This page combines the saved scores in your browser. It accepts no uploads and runs no live model inference.</p>
+<p>The first two listed skills carry five points each, the third carries three and the last carries one. Skill coverage is the fraction of these 14 points matched. Meaning is cosine similarity clipped to the 0–1 range. The slider sets each signal’s share of the final score. Ties use profile ID.</p>
+<p>These numbers describe text overlap. They cannot measure proficiency or predict job performance.</p></details>
+<footer>Fictional examples only &nbsp; · &nbsp; No uploads &nbsp; · &nbsp; Precomputed MiniLM scores</footer>
+</main><script src="scores.js"></script><script src="ui.js"></script></body></html>

@@ -1,0 +1,19 @@
+# Katheryn Koay · AI Engineering Portfolio
+
+I build NLP applications that show the evidence behind a model’s output. This portfolio brings together interactive examples, design decisions and evaluation results.
+
+## Intelligent Résumé Parser
+
+**[Try the ranking lab](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/)** · [Read the engineering case study](projects/intelligent-resume-parser/) · [Watch the 30-second walkthrough](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/walkthrough.mp4)
+
+Which profile should rank first when one mentions the exact tools and another describes the work more closely? Explore five roles and 15 fictional profiles. Start with **Data Engineer**, then switch between **Skills only** and **Meaning only**.
+
+[![Interactive ranking lab with matched skills, semantic similarity and score contributions](docs/preview.png)](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/)
+
+### Behind the demo
+
+I developed this project from my MSc Artificial Intelligence thesis. The full implementation combines document parsing and OCR, spaCy, Sentence Transformers, a Streamlit interface and a FastAPI service. Automated checks cover Python 3.11 and 3.13 and a containerized API.
+
+This public site displays precomputed outputs and recombines them locally. It accepts no uploads. The parser, research data and model weights are excluded.
+
+**Technical review** · Hiring managers can request a private code walkthrough or read access directly from [Katheryn Koay](https://github.com/KatherynKoay) through the recruiting channel. Please keep résumés and personal details out of public issues.

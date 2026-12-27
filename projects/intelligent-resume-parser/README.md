@@ -1,0 +1,55 @@
+# Intelligent Résumé Parser
+
+**[Open the interactive demo](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/)** · [Watch the walkthrough](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/walkthrough.mp4) · [Portfolio](../../)
+
+I turned my MSc Artificial Intelligence thesis into a modular document processing and ranking application. My main design question was how to show the difference between an explicit skill mention and a description of related work.
+
+## A ranking you can inspect
+
+For the Data Engineer role, P01 names Python, SQL and Airflow. P02 describes orchestrating batch workflows and publishing datasets, but only names SQL and AWS from the requirements.
+
+| Fictional profile | Weighted skill coverage | MiniLM similarity | Blended points |
+| --- | ---: | ---: | ---: |
+| P01 · Pipelines | 92.9% | 64.5% | 81.5 |
+| P02 · Warehouse | 42.9% | 79.5% | 57.5 |
+
+The demo starts with 60% skills and 40% meaning. Move to meaning alone and P02 takes the lead. The percentages represent matching signals, not probabilities of success.
+
+## Architecture
+
+```mermaid
+flowchart TD
+  A[TXT, PDF or DOCX] --> B[Text extraction and optional OCR]
+  B --> C[Technical skill and alias matching]
+  B --> D[Overlapping token windows]
+  D --> E[MiniLM embeddings]
+  F[Job description] --> E
+  F --> C
+  B --> G[Optional education and language rules]
+  C --> H[Weighted evidence]
+  E --> H
+  G --> H
+  H --> I[Streamlit review]
+  H --> J[FastAPI text ranking]
+  H --> K[Offline synthetic examples]
+  K --> L[Public browser demo]
+```
+
+- **Preserving technical names.** Stripping punctuation can turn C++ into C. I kept punctuation for matching and added aliases such as Postgres for PostgreSQL.
+- **Handling long documents.** I split text into overlapping windows, compare job windows with résumé passages and average the best match for each job window. The score can still overvalue one especially relevant passage.
+- **Keeping scores stable.** Each skill score uses the total available requirement weight as its denominator. Adding a stronger profile cannot change another profile’s score.
+- **Separating evidence from decisions.** The system flags missing mentions. A skill can be present without being named, and a mention alone cannot establish expertise. Institution names extracted with spaCy add no points.
+
+## Evaluation and limits
+
+| Check | Result | Interpretation |
+| --- | --- | --- |
+| Original thesis skill extraction | 96.67% macro precision, 75.67% macro recall, 80.86% macro F1 | Ten annotated Data Engineering résumés. These figures apply only to the historical implementation. |
+| Portfolio ranking experiment | NDCG@3 of 1.00 for all four methods on both roles | Six fictional profiles with hand-assigned relevance grades. The examples were too easy to distinguish skills, TF-IDF, MiniLM and hybrid ranking. |
+| Engineering checks | 19 local tests passed, including image-only PDF OCR | Hosted CI also verified both Python versions and the Docker health and ranking endpoints. |
+
+The interactive set of 15 profiles is separate from both evaluations. A stronger experiment would use independent job relevance judgments, candidate-disjoint splits and harder examples where terminology differs. This prototype has no validation for making employment decisions.
+
+## Private technical review
+
+The public demo ships only fictional text, score components and presentation code. The full pipeline is available for technical review by arrangement with [Katheryn Koay](https://github.com/KatherynKoay).
