@@ -10,6 +10,10 @@ I turned my MSc Artificial Intelligence thesis into a modular document processin
 
 ## A ranking you can inspect
 
+The [saved Data Engineer ranking](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/ranking.html?source=kaggle) shows 120 IT profiles verified against [Kaggle version 1](https://www.kaggle.com/datasets/snehaanbhawal/resume-dataset/versions/1). The original run included a local-only PDF. Removing that document and rerunning the private pipeline preserved the relative ordering of all 120 profiles. The largest absolute difference from the saved scores was below 0.0000003. This checks reproducibility, not whether the ranking predicts job performance.
+
+The editable lab uses separate fictional examples. Here is one comparison.
+
 For the Data Engineer role, P01 names Python, SQL and Airflow. P02 describes orchestrating batch workflows and publishing datasets, but only names SQL and AWS from the requirements.
 
 | Fictional profile | Weighted skill coverage | MiniLM similarity | Blended points |
@@ -56,4 +60,4 @@ The interactive set of 15 profiles is separate from both evaluations. A stronger
 
 ## Private technical review
 
-The public demo ships only fictional text, score components and presentation code. The full pipeline is available for technical review by arrangement with [Katheryn Koay](https://github.com/KatherynKoay).
+The public demo includes fictional profiles and a numeric results table with replacement labels. It excludes source résumés and filenames. The full pipeline is available for technical review by arrangement with [Katheryn Koay](https://github.com/KatherynKoay).
