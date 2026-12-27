@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self' blob:; connect-src 'self'; font-src 'self' blob:; img-src 'self' data: blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Candidate ranking · Katheryn Koay AI Lab</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="ranking.css"></head>
+<body><header><nav><a href="https://github.com/katherynkoay-ai-lab"><strong>KK</strong> Katheryn Koay <span>AI Lab</span></a><a href="./">Scoring lab ↗</a></nav></header>
+<main><div class="kicker">INTELLIGENT RÉSUMÉ PARSER &nbsp; / &nbsp; RESEARCH DEMO</div>
+<h1>Candidate ranking</h1>
+<p>Set job requirements and compare the evidence across résumés. Files stay in this browser.</p>
+<div class="workspace">
+<form class="controls" autocomplete="off" id="requirements">
+<label for="source">Résumé source</label>
+<select id="source"><option value="sample">15 fictional candidates</option><option value="folder">Choose a local PDF folder</option><option value="files">Select PDF files</option><option value="csv">View original ranking CSV</option></select>
+<div id="local" hidden><input aria-label="Local résumé files" type="file" id="files" multiple accept=".pdf"><div id="count"></div><select id="category" aria-label="Category" hidden></select>
+<small>Only select trusted files. Browser folder selection reads them locally, even if the dialog says “Upload”.</small></div>
+<div id="fields">
+<label for="title">Position Title</label><input id="title" type="text" list="jobs" placeholder="e.g. Data Engineer" value="Data Engineer" maxlength="100" required>
+<datalist id="jobs"></datalist>
+<label for="must">Must Have Skills</label><textarea id="must" placeholder="Python, SQL, AWS" maxlength="600">Python, SQL, AWS, Communication, Presentation, Reporting</textarea>
+<label for="good">Good to Have Skills</label><textarea id="good" placeholder="Testing, Tableau" maxlength="600">Testing, Statistical Analysis, Data Mining, SAP, Leadership, Dashboard, Tableau</textarea>
+<label for="optional">Optional Skills</label><textarea id="optional" placeholder="Mentoring, Collaboration" maxlength="600">Mentoring, Collaboration, Coordination</textarea>
+<small>Use commas, semicolons or new lines.</small>
+<label for="degree">Required Education</label><select id="degree"><option value="">Not required</option><option>Doctorate</option><option>Master</option><option>Bachelor</option></select>
+<label for="langs">Required Languages</label><input id="langs" type="text" placeholder="English, Spanish" maxlength="180">
+<details><summary>Ranking weights (%)</summary><div id="weights"></div><small>Active weights must total 100.</small></details>
+</div>
+<button type="submit" id="run">Process Resumes &amp; Rank Candidates</button>
+<button type="button" id="clear">Clear files and reset</button>
+</form>
+<section><div class="line"><h2 id="heading">Top Candidates</h2><button id="download">Download Ranking Results</button></div>
+<p id="status" role="status"></p><div id="table" tabindex="0" aria-label="Scrollable candidate scores"></div>
+<p id="method"></p>
+<details><summary>How to use the thesis dataset</summary>
+<p>Choose a local PDF folder and select the dataset’s <b>data</b> folder or one category. For the original IT cohort, choose INFORMATION-TECHNOLOGY. Only text PDFs are supported here. Scans and unreadable files are skipped.</p>
+<p>Browser mode approximates extraction. It uses saved MiniLM scores for listed job titles on the examples, and word overlap for custom titles or local files. Use the private Streamlit Candidate Ranking page for the original spaCy and MiniLM pipeline. To view its exact saved scores here, choose “View original ranking CSV”.</p>
+<p>Scores are relative to the current batch. Missing text does not establish lack of skill. For research only.</p></details>
+</section></div><footer>Local processing · No résumé storage on this site · PDF.js 6.5.438 · <a href="pdfjs/LICENSE">License</a></footer></main>
+<script src="scores.js"></script><script src="titles.js"></script><script src="ranking.js"></script></body></html>

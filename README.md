@@ -4,6 +4,8 @@ I build NLP applications that show the evidence behind a model’s output. This 
 
 ## Intelligent Résumé Parser
 
+**[Rank candidates with your own job title, skills and languages](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/ranking.html)** · Compare fictional profiles, read a local PDF folder or view a saved ranking CSV. The browser processes selected files on your device.
+
 **[Try the ranking lab](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/)** · [Read the engineering case study](projects/intelligent-resume-parser/) · [Watch the 30-second walkthrough](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/walkthrough.mp4)
 
 Which profile should rank first when one mentions the exact tools and another describes the work more closely? Explore five roles and 15 fictional profiles. Start with **Data Engineer**, then switch between **Skills only** and **Meaning only**.
@@ -14,6 +16,6 @@ Which profile should rank first when one mentions the exact tools and another de
 
 I developed this project from my MSc Artificial Intelligence thesis. The full implementation combines document parsing and OCR, spaCy, Sentence Transformers, a Streamlit interface and a FastAPI service. Automated checks cover Python 3.11 and 3.13 and a containerized API.
 
-This public site displays precomputed outputs and recombines them locally. It accepts no uploads. The parser, research data and model weights are excluded.
+The scoring lab recombines precomputed outputs. The candidate ranking form uses simplified browser rules and title word overlap for local PDFs and custom titles. The private application uses spaCy and MiniLM for the original thesis scoring pipeline. The public repository excludes the Python implementation, research data and model weights.
 
 **Technical review** · Hiring managers can request a private code walkthrough or read access directly from [Katheryn Koay](https://github.com/KatherynKoay) through the recruiting channel. Please keep résumés and personal details out of public issues.

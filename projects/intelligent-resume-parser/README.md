@@ -1,5 +1,9 @@
 # Intelligent Résumé Parser
 
+[**Open candidate ranking**](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/ranking.html) · Edit job requirements, compare the ranked table and download a CSV. Original thesis scores can be viewed by selecting a saved ranking CSV. Local PDF mode uses simplified extraction and title word overlap.
+
+[![Candidate ranking with editable requirements and fictional results](../../docs/candidate-ranking.png)](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/ranking.html)
+
 **[Open the interactive demo](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/)** · [Watch the walkthrough](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/walkthrough.mp4) · [Portfolio](../../)
 
 I turned my MSc Artificial Intelligence thesis into a modular document processing and ranking application. My main design question was how to show the difference between an explicit skill mention and a description of related work.

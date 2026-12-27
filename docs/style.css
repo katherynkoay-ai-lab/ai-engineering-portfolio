@@ -1,4 +1,5 @@
 *{box-sizing:border-box}
+.rank-button{display:block;background:#007b70;color:white;padding:10px 14px;border-radius:8px;margin-bottom:16px;text-align:center}.open-ranking{color:#007b70;text-decoration:underline}
 :root{--ink:#152942;--sub:#51657a;--paper:#f5f7fa;--rule:#dfe6ed;--teal:#007b70;--purple:#7551bf}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 "Segoe UI",system-ui,sans-serif}
 header{background:white;border-bottom:1px solid var(--rule)}
