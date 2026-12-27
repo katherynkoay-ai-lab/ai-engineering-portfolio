@@ -4,6 +4,8 @@ I build NLP applications that show the evidence behind a model’s output. This 
 
 ## Intelligent Résumé Parser
 
+**[View 120 Kaggle ranking results](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/ranking.html?source=kaggle)** · Inspect the saved Data Engineer scores from my thesis. The public table uses replacement labels and numeric results only. The [dataset by Snehaan Bhawal](https://www.kaggle.com/datasets/snehaanbhawal/resume-dataset) contains 2,484 PDF examples across 24 categories. One additional local document was excluded from the public view.
+
 **[Rank candidates with your own job title, skills and languages](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/ranking.html)** · Compare fictional profiles, read a local PDF folder or view a saved ranking CSV. The browser processes selected files on your device.
 
 **[Try the ranking lab](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/)** · [Read the engineering case study](projects/intelligent-resume-parser/) · [Watch the 30-second walkthrough](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/walkthrough.mp4)

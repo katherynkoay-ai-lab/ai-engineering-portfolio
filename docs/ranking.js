@@ -93,8 +93,17 @@ function source(){
   invalidate();
   const mode=$('source').value, input=$('files'),csv=mode==='csv';
   input.value='';input.webkitdirectory=mode==='folder';input.multiple=!csv;input.accept=csv?'.csv':'.pdf';
-  $('local').hidden=mode==='sample';$('category').replaceChildren();$('category').hidden=true;$('count').textContent='';
-  $('fields').hidden=csv;$('title').required=!csv;$('run').textContent=csv?'View saved ranking':'Process Resumes & Rank Candidates';
+  const saved=mode==='kaggle';
+  $('local').hidden=mode==='sample'||saved;$('category').replaceChildren();$('category').hidden=true;$('count').textContent='';
+  $('fields').hidden=csv||saved;$('title').required=!csv&&!saved;$('run').textContent=csv?'View saved ranking':'Process Resumes & Rank Candidates';
+  $('preset').hidden=!saved;$('run').hidden=saved;
+  if(saved){
+    const labels=['Profile','Overall Score','Weighted Skill Score','Must Have Skills','Good to Have Skills','Optional Skills','Education Match','Language Match'];
+    display([labels,...cohort.map((row,i)=>['IT-'+String(i+1).padStart(3,'0'),...row])],
+      'Top Candidates for: Data Engineer',
+      'Saved spaCy and MiniLM results, rounded to six decimals. One local-only record was removed from the original 121-row run. Rows are renumbered in score order. Skill columns show counts. Match flags use 1 for yes and 0 for no.',
+      'Kaggle v1 · Saved scores');
+  }
 }
 $('source').onchange=source;
 $('files').onchange=()=>{
@@ -131,7 +140,8 @@ $('requirements').onsubmit=async e=>{
   $('run').disabled=true;
   try{
     const mode=$('source').value;
-    if(mode==='sample')rank(sample,0);
+    if(mode==='kaggle')source();
+    else if(mode==='sample')rank(sample,0);
     else if(mode==='csv'){
       const f=$('files').files[0];if(!f||f.size>5000000)throw Error('Select a ranking CSV under 5 MB.');
       const rows=parseCSV(await f.text());if(current!==version)return;
@@ -159,4 +169,7 @@ $('download').onclick=()=>{
   const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv'}));
   link.download='ranking_results.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 };
-defaults();rank(sample,0);
+defaults();
+if(new URLSearchParams(location.search).get('source')==='kaggle'){
+  $('source').value='kaggle';source();
+}else rank(sample,0);

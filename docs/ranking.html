@@ -5,11 +5,22 @@
 <body><header><nav><a href="https://github.com/katherynkoay-ai-lab"><strong>KK</strong> Katheryn Koay <span>AI Lab</span></a><a href="./">Scoring lab ↗</a></nav></header>
 <main><div class="kicker">INTELLIGENT RÉSUMÉ PARSER &nbsp; / &nbsp; RESEARCH DEMO</div>
 <h1>Candidate ranking</h1>
-<p>Set job requirements and compare the evidence across résumés. Files stay in this browser.</p>
+<p>Set job requirements or <a href="?source=kaggle" class="open-ranking">view the 120 Kaggle results</a>. Selected files stay in this browser.</p>
 <div class="workspace">
 <form class="controls" autocomplete="off" id="requirements">
 <label for="source">Résumé source</label>
-<select id="source"><option value="sample">15 fictional candidates</option><option value="folder">Choose a local PDF folder</option><option value="files">Select PDF files</option><option value="csv">View original ranking CSV</option></select>
+<select id="source"><option value="sample">15 fictional candidates</option><option value="kaggle">120 Kaggle profiles · saved scores</option><option value="folder">Choose a local PDF folder</option><option value="files">Select PDF files</option><option value="csv">View original ranking CSV</option></select>
+<div id="preset" hidden>
+<h3>Data Engineer</h3>
+<p>Saved thesis run · Information Technology</p>
+<h4>Must have</h4>NLP, Python, SQL, AWS, Communication, Presentation, Reporting
+<h4>Good to have</h4>Testing, Statistical Analysis, Data Mining, SAP, Leadership, Dashboard, Tableau
+<h4>Optional</h4>Mentoring, Collaboration, Coordination
+<h4>Education and language</h4>Master · Spanish
+<h4>Scoring weights</h4>Skills 40% · Title 30% · Education 20% · Language 10%
+<p><a class="open-ranking" href="ranking.html">Edit requirements on sample profiles →</a></p>
+<a href="https://www.kaggle.com/datasets/snehaanbhawal/resume-dataset">Kaggle dataset ↗</a>
+</div>
 <div id="local" hidden><input aria-label="Local résumé files" type="file" id="files" multiple accept=".pdf"><div id="count"></div><select id="category" aria-label="Category" hidden></select>
 <small>Only select trusted files. Browser folder selection reads them locally, even if the dialog says “Upload”.</small></div>
 <div id="fields">
@@ -34,4 +45,4 @@
 <p>Browser mode approximates extraction. It uses saved MiniLM scores for listed job titles on the examples, and word overlap for custom titles or local files. Use the private Streamlit Candidate Ranking page for the original spaCy and MiniLM pipeline. To view its exact saved scores here, choose “View original ranking CSV”.</p>
 <p>Scores are relative to the current batch. Missing text does not establish lack of skill. For research only.</p></details>
 </section></div><footer>Local processing · No résumé storage on this site · PDF.js 6.5.438 · <a href="pdfjs/LICENSE">License</a></footer></main>
-<script src="scores.js"></script><script src="titles.js"></script><script src="ranking.js"></script></body></html>
+<script src="scores.js"></script><script src="titles.js"></script><script src="cohort.js"></script><script src="ranking.js"></script></body></html>
