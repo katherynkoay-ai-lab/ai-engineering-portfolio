@@ -119,3 +119,25 @@ body:has(dialog[open]){overflow:hidden}
 }
 @keyframes slide-in{from{transform:translateX(-100%)}}
 @media(prefers-reduced-motion:reduce){#drawer[open]{animation:none}}
+.exportBar{display:flex;gap:8px;align-items:center}
+.exportBar select{width:auto;min-height:46px}
+#forget,#unselect{background:white;color:var(--blue);box-shadow:none;padding:7px 12px;min-height:44px;font-size:14px}
+#retention{color:var(--muted);display:block}
+.compareTools{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:14px}
+.compareTools span{margin-right:auto}
+.compactCompare{display:none}
+#list label{justify-content:center}
+#list td:last-child,#results th:last-child{text-align:center}
+@media(max-width:820px){
+  .comparison{display:none}
+  .compactCompare{display:block}
+  .compactCompare table{width:100%;table-layout:fixed;margin-bottom:14px}
+  .compactCompare :is(th,td){padding:8px 3px;text-align:center;font-size:13px;overflow-wrap:anywhere}
+  .compactCompare th:first-child{width:29%;text-align:left}
+  .compactCompare tbody tr:first-child td{font-weight:bold;background:var(--soft)}
+  #reviewPanel:has(.compactCompare) #reviewBody{padding:10px}
+  .tools label{width:100%}
+  .exportBar{width:100%;flex-wrap:wrap}
+  .exportBar select{min-width:0;flex:1 1 190px}
+  .exportBar button{flex:1 0 auto}
+}

@@ -95,10 +95,10 @@ async function preset(index){
   $("language").value=index?"":"Spanish";
   resetWeights();
 }
-function download(rows){
+function download(rows,scope){
   const data=[["Profile","Score","Skill points","Must-haves","Similarity","Education match","Language match"],...rows.map(r=>[r.profile.id,r.score,r.points,r.must,r.similarity,r.education,r.language])];
   const url=URL.createObjectURL(new Blob([data.map(r=>r.join(",")).join("\r\n")],{type:"text/csv"}));
-  const a=document.createElement("a");a.href=url;a.download="hirelens-ranking.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const a=document.createElement("a");a.href=url;a.download="hirelens-"+scope+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 async function render(){
   const version=++generation;

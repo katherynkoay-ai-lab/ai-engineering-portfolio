@@ -5,8 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="logo.svg">
 <title>HireLens · Interactive candidate ranking</title>
-<link rel="stylesheet" href="style.css?v=review1">
-<script defer src="kaggle/index.js"></script><script defer src="score.js?v=kaggle2"></script><script defer src="review.js?v=1"></script><script defer src="app.js?v=review1"></script>
+<link rel="stylesheet" href="style.css?v=review2">
+<script defer src="kaggle/index.js"></script><script defer src="score.js?v=kaggle2"></script><script defer src="review.js?v=2"></script><script defer src="app.js?v=review2"></script>
 </head>
 <body>
 <dialog id="drawer" aria-label="Job requirements"></dialog>
@@ -48,6 +48,6 @@
 <p>Edit the position title or use a preset. Custom titles use MiniLM in your browser with simplified English preprocessing. The first run downloads model files from Hugging Face and ONNX Runtime from jsDelivr. Your title stays on your device. Ranking uses the text extracted from each original PDF. Files without readable text are available under Explore Kaggle résumés. The private pipeline computed MiniLM title similarities, education, languages and the default Data Engineer skill matches in advance. Your browser recalculates the ranking when you run it.</p>
 <p>Edited skills and other presets use phrase matching. The first five must-haves earn 5 points each, then 4. Preferred skills earn 3 each, then 2. Optional skills earn 1 each. A missing must-have does not exclude a profile.</p>
 <p>Skill points and similarity are divided by their respective batch maxima when positive. Education and languages earn 1 for meeting the minimum and matching all requested languages, respectively. The weighted sum is the final score. Scores do not predict job performance.</p>
-<p>All inputs stay in this tab. Use fictional criteria only. Refresh to clear changes.</p></details>
+<p>Use fictional criteria only. Refresh resets requirements and comparisons. Shortlisted profile IDs stay in this browser until you clear them.</p></details>
 <footer><a href="../">Ranking lab</a> · <a href="https://github.com/katherynkoay-ai-lab/ai-engineering-portfolio">AI engineering portfolio ↗</a></footer>
 </main></body></html>
