@@ -9,7 +9,8 @@ p{color:var(--muted);margin-top:6px}aside p{color:white}
 button,input,select{font:inherit}
 select,input{width:100%;color:var(--navy);background:white;padding:9px 10px;font-size:15px;border-radius:8px;border:1px solid #9bb0c9}
 label,.label{display:block;margin:13px 0 6px;font-weight:600;font-size:14px}
-small{display:block;color:#d4e1f0;margin-top:9px;font-size:14px}
+aside small{display:block;color:#a5bbd3;margin-top:7px;font-size:13px;line-height:1.45}
+aside small:empty{display:none}
 button,summary{cursor:pointer}button{background:var(--blue);color:white;border:1px solid #a6bfdd;border-radius:12px;min-height:48px;padding:8px 20px;font-weight:650;box-shadow:0 3px 8px #00193726}
 button:hover{background:#244366}button:disabled{opacity:.55;cursor:default}
 :focus-visible{outline:3px solid #76afff;outline-offset:2px}

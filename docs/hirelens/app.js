@@ -32,7 +32,7 @@ function ready() {
   const all=groups.flat().map(lower);
   const total=weights.reduce((a,b)=>a+b,0);
   $("total").textContent="Total "+total.toFixed(1)+"% of 100%";
-  $("titleHint").textContent=titlePreset()?"MiniLM similarity for this preset title.":positionTitle()?"MiniLM runs locally. First custom ranking downloads about 100 MB.":"Enter a position title.";
+  $("titleHint").textContent=titlePreset()?"MiniLM similarity for this preset title.":positionTitle()?"First custom title downloads ~100 MB.":"Enter a position title.";
   const error=!/[\p{L}]/u.test(positionTitle())?"Enter a position title.":!all.length?"Add at least one skill.":new Set(all).size!==all.length?"Assign each skill to only one group.":weights.some(n=>n<0||n>100)||Math.abs(total-100)>1e-6?"Adjust weights to total 100%.":"";
   const summary=[role.industry,degree()||"No degree required",langs().join(", ")||"No language required"].join(" · ");
   $("state").innerHTML='<div class="review"><b>'+(error?"Check requirements":"Ready to rank")+'</b><p>'+esc(error||summary)+'</p><button id="run" '+(error?"disabled":"")+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9h6v11z M9 20V4h6v16z M15 20V12h6v8z"/></svg>Rank candidates</button></div>';
@@ -48,7 +48,7 @@ function resetWeights(){
 }
 function tags(i) {
   const box=$("tier"+i);
-  box.innerHTML=groups[i].map((s,j)=>'<button class="tag" type="button" aria-label="Remove '+esc(s).replaceAll('"',"&quot;")+'">'+esc(s)+' ×</button>').join("")+'<input aria-label="Add '+tiers[i].toLowerCase()+'" placeholder="+ Add" maxlength="60">';
+  box.innerHTML=groups[i].map((s,j)=>'<button class="tag" type="button" aria-label="Remove '+esc(s).replaceAll('"',"&quot;")+'">'+esc(s)+' ×</button>').join("")+'<input aria-label="Add '+tiers[i].toLowerCase()+'" aria-describedby="skillHint" placeholder="+ Add" maxlength="60">';
   box.querySelectorAll("button").forEach((button,j)=>button.onclick=()=>{groups[i].splice(j,1);tags(i);ready();box.querySelector("input").focus()});
   const input=box.querySelector("input");
   input.onkeydown=e=>{
@@ -85,7 +85,7 @@ async function preset(index){
   if(version!==generation)return;
   role=next;
   count=role.profiles.length;
-  $("available").textContent=count+" original PDFs to rank · "+(role.total-count)+" skipped";
+  $("available").textContent=role.total+" PDFs available"+(role.total>count?" · "+(role.total-count)+" skipped":"");
   $("profiles").innerHTML=[...role.skipped,...role.profiles].map(p=>
     '<p><a download href="'+p.pdf+'">'+p.id+' · Download original PDF</a>'+(!p.text?' · No readable text':'')+'</p>').join("");
   $("position").value=role.title;
@@ -155,6 +155,7 @@ async function render(){
 }
 demo.roles.forEach((r,i)=>$("role").add(new Option(r.industry,i)));
 tiers.forEach((t,i)=>$(i===2?"optional":"skills").insertAdjacentHTML("beforeend",'<div class="label">'+t+'</div><div class="tags" id="tier'+i+'"></div>'));
+$("tier0").insertAdjacentHTML("afterend",'<small id="skillHint">Type a skill and press Enter to add it.</small>');
 $("position").oninput=ready;
 $("role").onchange=e=>preset(Number(e.target.value));
 $("degree").onchange=resetWeights;
