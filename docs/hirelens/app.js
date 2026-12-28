@@ -79,7 +79,9 @@ function render(){
     const context=gap<1e-10?"Shared score.":gap.toPrecision(4)+" points "+(i?"behind rank "+i:"ahead of rank 2")+". Largest advantage for the higher score: "+factor.toLowerCase()+".";
     const detail=tr.parentNode.insertRow(tr.sectionRowIndex+1);detail.className="detail";
     const cell=detail.insertCell();cell.colSpan=4;
-    cell.innerHTML='<b>Score breakdown · '+r.score.toFixed(5)+'</b><p>'+context+'</p>'+
+    const file=r.profile.id.toLowerCase().replace(" ","-")+".pdf";
+    cell.innerHTML='<div class="line"><b>Score breakdown · '+r.score.toFixed(5)+'</b>'+
+      '<a class="resume" href="resumes/'+file+'" download="HireLens-'+file+'" aria-label="Download résumé for '+r.profile.id+' (PDF)">↓ &nbsp; Download résumé (PDF)</a></div><p>'+context+'</p>'+
       titles.map((t,j)=>'<div class="factor"><span>'+t+'</span><span>'+(weights[j]?r.values[j].toFixed(4)+" × "+weights[j]+"% = "+r.parts[j].toFixed(5):"Off")+'</span></div>').join("")+
       '<p>Skill points '+r.points+' · Cosine similarity '+r.similarity.toFixed(5)+'</p><p><b>Matched</b> '+esc(r.matched.join(", ")||"None")+'</p><p><b>Not detected</b> '+esc(r.missing.join(", ")||"None")+'</p><b>Synthetic résumé</b><p>'+esc(r.profile.text)+'</p>';
   });
