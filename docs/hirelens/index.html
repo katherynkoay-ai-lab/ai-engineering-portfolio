@@ -5,11 +5,16 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="logo.svg">
 <title>HireLens · Interactive candidate ranking</title>
-<link rel="stylesheet" href="style.css?v=sidebar1">
-<script defer src="kaggle/index.js"></script><script defer src="score.js?v=kaggle2"></script><script defer src="app.js?v=sidebar1"></script>
+<link rel="stylesheet" href="style.css?v=review1">
+<script defer src="kaggle/index.js"></script><script defer src="score.js?v=kaggle2"></script><script defer src="review.js?v=1"></script><script defer src="app.js?v=review1"></script>
 </head>
 <body>
+<dialog id="drawer" aria-label="Job requirements"></dialog>
+<dialog id="reviewPanel" aria-labelledby="reviewTitle">
+<div class="dialogHead"><h2 id="reviewTitle"></h2><form method="dialog"><button>Close</button></form></div>
+<div id="reviewBody"></div></dialog>
 <aside id="sidebar">
+<button id="done" class="mobile">Done</button>
 <img class="brand" src="logo.svg" alt="HireLens">
 <h2>Résumé source</h2>
 <p class="source">Kaggle résumés</p>
@@ -26,11 +31,11 @@
 </details>
 <details><summary>Advanced settings</summary><div id="weights"></div><small id="total"></small></details>
 <button class="outline" id="reset">↻ &nbsp; Restore defaults</button>
-<a class="mobile" href="#workspace">Return to ranking ↑</a>
+
 </aside>
 <main id="workspace">
 <header><div><h1>Candidate ranking</h1><p>Compare résumés against your job requirements.</p></div><span class="badge">Interactive demo</span></header>
-<a class="mobile" href="#sidebar">Edit requirements</a>
+<button id="edit" class="mobile" aria-haspopup="dialog">Edit requirements</button>
 <div class="cards" id="cards"></div>
 <div id="state" aria-live="polite"></div>
 <section id="intro"><h2>How HireLens works</h2>

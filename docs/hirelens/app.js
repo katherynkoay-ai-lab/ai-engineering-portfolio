@@ -32,7 +32,7 @@ function ready() {
   const all=groups.flat().map(lower);
   const total=weights.reduce((a,b)=>a+b,0);
   $("total").textContent="Total "+total.toFixed(1)+"% of 100%";
-  $("titleHint").textContent=titlePreset()?"MiniLM similarity for this preset title.":positionTitle()?"First custom title downloads ~100 MB.":"Enter a position title.";
+  $("titleHint").textContent=titlePreset()?"AI matches résumés to this position.":positionTitle()?"First use requires a one-time 100 MB model download.":"Enter a position title.";
   const error=!/[\p{L}]/u.test(positionTitle())?"Enter a position title.":!all.length?"Add at least one skill.":new Set(all).size!==all.length?"Assign each skill to only one group.":weights.some(n=>n<0||n>100)||Math.abs(total-100)>1e-6?"Adjust weights to total 100%.":"";
   const summary=[role.industry,degree()||"No degree required",langs().join(", ")||"No language required"].join(" · ");
   $("state").innerHTML='<div class="review"><b>'+(error?"Check requirements":"Ready to rank")+'</b><p>'+esc(error||summary)+'</p><button id="run" '+(error?"disabled":"")+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9h6v11z M9 20V4h6v16z M15 20V12h6v8z"/></svg>Rank candidates</button></div>';
@@ -122,35 +122,7 @@ async function render(){
   $("intro").hidden=true;
   $("state").innerHTML='<div class="complete"><b>✓ &nbsp; Ranking complete</b><button id="again">Re-rank candidates</button></div>';
   $("again").onclick=render;
-  const result=$("results");result.hidden=false;
-  result.innerHTML='<div class="line"><h2>Ranked candidates</h2><button id="csv">↓ &nbsp; Download results</button></div><p>'+esc(positionTitle())+(titlePreset()?"":" · MiniLM")+' · Scores use the extracted résumé text. Identical scores are tied. Select a profile to review its score.</p><div class="scroll"><table><thead><tr><th>Rank</th><th>Candidate</th><th>Score</th><th>Must-haves</th></tr></thead><tbody>'+
-    rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td><button class="profile" aria-expanded="false">'+r.profile.id+'</button></td><td><meter min="0" max="1" value="'+r.score+'"></meter> '+r.score.toFixed(3)+'</td><td>'+(groups[0].length?r.must+"/"+groups[0].length:"—")+'</td></tr>').join("")+'</tbody></table></div>';
-  $("csv").onclick=()=>download(rows);
-  result.querySelectorAll("tbody tr").forEach((tr,i)=>tr.onclick=()=>{
-    const btn=tr.querySelector("button"), open=btn.getAttribute("aria-expanded")==="true";
-    result.querySelector(".detail")?.remove();
-    result.querySelectorAll(".profile").forEach(b=>b.setAttribute("aria-expanded",false));
-    if(open)return;
-    btn.setAttribute("aria-expanded",true);
-    const r=rows[i],other=rows[i?i-1:1],gap=Math.abs(other.score-r.score);
-    const delta=r.parts.map((v,k)=>i?other.parts[k]-v:v-other.parts[k]);
-    const factor=titles[delta.indexOf(Math.max(...delta))];
-    const tied=rows.some(item=>item!==r && Math.abs(item.score-r.score)<1e-10);
-    const context=tied?"Shared score. Order within a tie has no significance.":gap.toPrecision(4)+" points "+(i?"behind rank "+i:"ahead of rank 2")+". Largest advantage for the higher score: "+factor.toLowerCase()+".";
-    const detail=tr.parentNode.insertRow(tr.sectionRowIndex+1);detail.className="detail";
-    const cell=detail.insertCell();cell.colSpan=4;
-
-    cell.innerHTML='<div class="line"><b>Score breakdown · '+r.score.toFixed(5)+'</b>'+
-      '<button class="resume" aria-label="Download original résumé for '+r.profile.id+' (PDF)">↓ &nbsp; Download original résumé (PDF)</button></div><p>'+context+'</p>'+
-      titles.map((t,j)=>'<div class="factor"><span>'+t+'</span><span>'+(weights[j]?r.values[j].toFixed(4)+" × "+weights[j]+"% = "+r.parts[j].toFixed(5):"Off")+'</span></div>').join("")+
-      '<p>Skill points '+r.points+' · Cosine similarity '+r.similarity.toFixed(5)+'</p><p><b>Matched</b> '+esc(r.matched.join(", ")||"None")+'</p><p><b>Not detected</b> '+esc(r.missing.join(", ")||"None")+'</p><b>Original Kaggle résumé · extracted text</b><p>'+esc(r.profile.text)+'</p>';
-    cell.querySelector(".resume").onclick=()=>{
-      const link=document.createElement("a");
-      link.href=r.profile.pdf;
-      link.download="HireLens-"+r.profile.id.replace(" ","-")+".pdf";
-      link.click();
-    };
-  });
+  reviewBatch(rows);
   $("again").focus({preventScroll:true});
 }
 demo.roles.forEach((r,i)=>$("role").add(new Option(r.industry,i)));
@@ -161,4 +133,5 @@ $("role").onchange=e=>preset(Number(e.target.value));
 $("degree").onchange=resetWeights;
 $("language").oninput=resetWeights;
 $("reset").onclick=()=>preset(Number($("role").value));
+setupDrawer();
 preset(0);
