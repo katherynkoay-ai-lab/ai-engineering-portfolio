@@ -2,7 +2,15 @@
 
 I build NLP applications that show the evidence behind a model’s output. This portfolio brings together interactive examples, design decisions and evaluation results.
 
-## Intelligent Résumé Parser
+## HireLens · Explainable résumé ranking
+
+**[Launch the interactive HireLens demo](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/hirelens/)**
+
+Explore 16 fictional résumés across four role presets. Select **Rank candidates**, open a profile to see the contribution of each factor, then adjust the criteria and run again. Try Finance and Healthcare to see how the same documents score for different roles.
+
+The demo runs entirely in your browser. It uses precomputed MiniLM similarities and extraction outputs from the private application for this fixed synthetic cohort. Skills, weights, batch normalization, comparisons and CSV exports run locally. No personal documents or uploads are needed. Scores are relative text matches and do not predict job performance.
+
+## Earlier ranking experiments
 
 **[View 120 Kaggle ranking results](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/ranking.html?source=kaggle)** · Inspect the saved Data Engineer scores from my thesis. The public table uses replacement labels and numeric results only. The [dataset by Snehaan Bhawal](https://www.kaggle.com/datasets/snehaanbhawal/resume-dataset) contains 2,484 PDF examples across 24 categories. One additional local document was excluded from the public view.
 

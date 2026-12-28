@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 64" width="268" height="64" color="#102A4C">
+  <title>HireLens</title>
+  <g fill="currentColor">
+    <circle cx="27" cy="27" r="21" fill="none" stroke="currentColor" stroke-width="5.5"/>
+    <path d="M42 42L56 56" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="27" cy="21" r="6.8"/>
+    <path d="M14.8 35.3C17.7 26.8 36.3 26.8 39.2 35.3A14.8 14.8 0 0 1 14.8 35.3Z"/>
+  </g>
+  <text x="72" y="47" fill="currentColor" font-family="Arial, sans-serif" font-size="48" font-weight="700" letter-spacing="-2">Hire<tspan font-weight="400">Lens</tspan></text>
+</svg>
