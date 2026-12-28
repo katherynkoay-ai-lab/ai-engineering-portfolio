@@ -6,7 +6,7 @@
 <link rel="icon" href="logo.svg">
 <title>HireLens · Interactive candidate ranking</title>
 <link rel="stylesheet" href="style.css">
-<script defer src="anonymous.js"></script><script defer src="score.js?v=anonymous1"></script><script defer src="summary-pdf.js"></script><script defer src="app.js?v=anonymous1"></script>
+<script defer src="kaggle/index.js"></script><script defer src="score.js?v=kaggle2"></script><script defer src="app.js?v=kaggle2"></script>
 </head>
 <body>
 <aside id="sidebar">
@@ -38,10 +38,10 @@
 <div class="steps"><div><b>01 &nbsp; Extract</b><p>Identify requested skills.</p></div><div><b>02 &nbsp; Match</b><p>Compare job requirements.</p></div><div><b>03 &nbsp; Rank</b><p>Review scores and matches.</p></div></div>
 </section>
 <section id="results" hidden></section>
-<p class="notice">Rankings and PDFs use anonymised summaries from the <a href="https://www.kaggle.com/datasets/snehaanbhawal/resume-dataset">Kaggle Resume Dataset</a>. Each summary shares its terms with at least two others in the industry. Rare details are omitted. Documents with no shared terms are skipped.</p>
-<details class="panel" id="examples"><summary>Explore anonymised résumé summaries</summary><div id="profiles"></div></details>
+<p class="notice">Rank and download original PDFs from the <a href="https://www.kaggle.com/datasets/snehaanbhawal/resume-dataset/versions/1">Kaggle Resume Dataset</a>. These examples may contain identifying information. Use them for demonstration only.</p>
+<details class="panel" id="examples"><summary>Explore Kaggle résumés</summary><div id="profiles"></div></details>
 <details class="panel"><summary>How ranking works</summary>
-<p>Edit the position title or use a preset. Custom titles use MiniLM in your browser with simplified English preprocessing. The first run downloads model files from Hugging Face and ONNX Runtime from jsDelivr. Your title stays on your device. Each industry uses its own anonymised summaries. The private pipeline computed MiniLM title similarities, education, languages and the default Data Engineer skill matches in advance. Your browser recalculates the ranking when you run it.</p>
+<p>Edit the position title or use a preset. Custom titles use MiniLM in your browser with simplified English preprocessing. The first run downloads model files from Hugging Face and ONNX Runtime from jsDelivr. Your title stays on your device. Ranking uses the text extracted from each original PDF. Files without readable text are available under Explore Kaggle résumés. The private pipeline computed MiniLM title similarities, education, languages and the default Data Engineer skill matches in advance. Your browser recalculates the ranking when you run it.</p>
 <p>Edited skills and other presets use phrase matching. The first five must-haves earn 5 points each, then 4. Preferred skills earn 3 each, then 2. Optional skills earn 1 each. A missing must-have does not exclude a profile.</p>
 <p>Skill points and similarity are divided by their respective batch maxima when positive. Education and languages earn 1 for meeting the minimum and matching all requested languages, respectively. The weighted sum is the final score. Scores do not predict job performance.</p>
 <p>All inputs stay in this tab. Use fictional criteria only. Refresh to clear changes.</p></details>

@@ -3,7 +3,7 @@ const lower = s => s.trim().toLowerCase();
 const levels = ["", "Associate", "Bachelor", "Master", "Doctorate"];
 function hasPhrase(text, skill) {
   const pattern = skill.split(/[\s‐‑–-]+/).map(s => s.replace(/[.*+?^$()|[\]\\]/g, "\\$&")).join("[\\s‐‑–-]+");
-  return new RegExp("(?<![\\w+#])" + pattern + "(?![\\w+#])", "i").test(text);
+  return new RegExp("(?<![\\p{L}\\p{N}_+#])" + pattern + "(?![\\p{L}\\p{N}_+#])", "iu").test(text);
 }
 function rank(role, groups, degree, languages, weights) {
   const preset = role === demo.roles[0] && JSON.stringify(groups) === JSON.stringify(role.groups);
@@ -18,7 +18,7 @@ function rank(role, groups, degree, languages, weights) {
         points += [j < 5 ? 5 : 4, j < 5 ? 3 : 2, 1][tier];
       } else missing.push(skill);
     }));
-    const education = Number(!!degree && levels.indexOf(profile.education.split(" ")[0]) >= levels.indexOf(degree));
+    const education = Number(!!degree && profile.level >= levels.indexOf(degree));
     const language = Number(languages.length > 0 && languages.every(s => profile.languages.map(lower).includes(lower(s))));
     return {profile,matched,missing,must,points,similarity:role.similarity[i],education,language};
   });

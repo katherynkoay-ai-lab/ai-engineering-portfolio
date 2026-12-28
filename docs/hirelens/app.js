@@ -10,10 +10,10 @@ const titlePreset=()=>demo.roles.find(r=>lower(r.title)===lower(positionTitle())
 let generation=0;
 async function scoringRole(){
   const selected=titlePreset();
-  if(selected===role)return role;
+  if(selected===role && positionTitle()===role.title)return role;
 
   const title=positionTitle();
-  const {similarities}=await import("./minilm.js?v=anonymous1");
+  const {similarities}=await import("./minilm.js?v=kaggle2");
   return {...role,similarity:await similarities(title,role.profiles,demo.roles.indexOf(selected))};
 }
 const langs=()=>split($("language").value);
@@ -24,6 +24,7 @@ function cards(items) {
   $("cards").innerHTML=items.map(([label,value],i)=>'<div><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[i]+'"/></svg>'+label+'</span><strong>'+esc(value)+'</strong></div>').join("");
 }
 function ready() {
+  if(!role || role!==demo.roles[Number($("role").value)])return;
   generation++;
   $("results").hidden=true;
   $("intro").hidden=false;
@@ -38,6 +39,7 @@ function ready() {
   $("run").onclick=render;
 }
 function resetWeights(){
+  if(!role)return;
   const ed=!!degree(), lang=!!langs().length;
   weights=ed?(lang?[40,30,20,10]:[45,35,20,0]):(lang?[45,35,0,20]:[57.1,42.9,0,0]);
   $("weights").innerHTML=weights.map((w,i)=>'<label>'+titles[i]+' (%)<input type="number" min="0" max="100" step="0.1" value="'+w+'" '+(!w?"disabled":"")+'></label>').join("");
@@ -56,13 +58,36 @@ function tags(i) {
     }
   };
 }
-function preset(index){
-  role=demo.roles[index];
-  count=role.profiles.length;
-  $("available").textContent=count+" anonymised summaries · "+(role.total-count)+" skipped";
-  $("profiles").innerHTML=role.profiles.map(p=>'<b>'+p.id+'</b><p>'+esc(p.text)+'</p>').join("");
+async function preset(index){
+  const version=++generation;
+  const next=demo.roles[index];
+  role=undefined;
+  $("role").value=String(index);
+  $("results").hidden=true;
+  $("intro").hidden=false;
   $("examples").open=false;
-  $("role").selectedIndex=index;
+  $("profiles").replaceChildren();
+  $("available").textContent="Loading résumés…";
+  $("state").textContent="Loading "+next.industry+"…";
+  if(!next.profiles){
+    try{
+      const response=await fetch("kaggle/group-"+index+".json");
+      if(!response.ok)throw Error("Unavailable");
+      Object.assign(next,await response.json());
+    }catch{
+      if(version===generation){
+        $("available").textContent="Résumés unavailable";
+        $("state").textContent="Could not load résumés. Reset to retry.";
+      }
+      return;
+    }
+  }
+  if(version!==generation)return;
+  role=next;
+  count=role.profiles.length;
+  $("available").textContent=count+" original PDFs to rank · "+(role.total-count)+" skipped";
+  $("profiles").innerHTML=[...role.skipped,...role.profiles].map(p=>
+    '<p><a download href="'+p.pdf+'">'+p.id+' · Download original PDF</a>'+(!p.text?' · No readable text':'')+'</p>').join("");
   $("position").value=role.title;
   groups=role.groups.map(g=>g.slice());
   groups.forEach((_,i)=>tags(i));
@@ -73,7 +98,7 @@ function preset(index){
 function download(rows){
   const data=[["Profile","Score","Skill points","Must-haves","Similarity","Education match","Language match"],...rows.map(r=>[r.profile.id,r.score,r.points,r.must,r.similarity,r.education,r.language])];
   const url=URL.createObjectURL(new Blob([data.map(r=>r.join(",")).join("\r\n")],{type:"text/csv"}));
-  const a=document.createElement("a");a.href=url;a.download="hirelens-synthetic.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const a=document.createElement("a");a.href=url;a.download="hirelens-ranking.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 async function render(){
   const version=++generation;
@@ -98,7 +123,7 @@ async function render(){
   $("state").innerHTML='<div class="complete"><b>✓ &nbsp; Ranking complete</b><button id="again">Re-rank candidates</button></div>';
   $("again").onclick=render;
   const result=$("results");result.hidden=false;
-  result.innerHTML='<div class="line"><h2>Ranked candidates</h2><button id="csv">↓ &nbsp; Download results</button></div><p>'+esc(positionTitle())+(titlePreset()?"":" · MiniLM")+' · Scores use anonymised summaries only. Identical scores are tied. Select a profile to review its score.</p><div class="scroll"><table><thead><tr><th>Rank</th><th>Candidate</th><th>Score</th><th>Must-haves</th></tr></thead><tbody>'+
+  result.innerHTML='<div class="line"><h2>Ranked candidates</h2><button id="csv">↓ &nbsp; Download results</button></div><p>'+esc(positionTitle())+(titlePreset()?"":" · MiniLM")+' · Scores use the extracted résumé text. Identical scores are tied. Select a profile to review its score.</p><div class="scroll"><table><thead><tr><th>Rank</th><th>Candidate</th><th>Score</th><th>Must-haves</th></tr></thead><tbody>'+
     rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td><button class="profile" aria-expanded="false">'+r.profile.id+'</button></td><td><meter min="0" max="1" value="'+r.score+'"></meter> '+r.score.toFixed(3)+'</td><td>'+(groups[0].length?r.must+"/"+groups[0].length:"—")+'</td></tr>').join("")+'</tbody></table></div>';
   $("csv").onclick=()=>download(rows);
   result.querySelectorAll("tbody tr").forEach((tr,i)=>tr.onclick=()=>{
@@ -116,25 +141,23 @@ async function render(){
     const cell=detail.insertCell();cell.colSpan=4;
 
     cell.innerHTML='<div class="line"><b>Score breakdown · '+r.score.toFixed(5)+'</b>'+
-      '<button class="resume" aria-label="Download anonymised résumé for '+r.profile.id+' (PDF)">↓ &nbsp; Download résumé (PDF)</button></div><p>'+context+'</p>'+
+      '<button class="resume" aria-label="Download original résumé for '+r.profile.id+' (PDF)">↓ &nbsp; Download original résumé (PDF)</button></div><p>'+context+'</p>'+
       titles.map((t,j)=>'<div class="factor"><span>'+t+'</span><span>'+(weights[j]?r.values[j].toFixed(4)+" × "+weights[j]+"% = "+r.parts[j].toFixed(5):"Off")+'</span></div>').join("")+
-      '<p>Skill points '+r.points+' · Cosine similarity '+r.similarity.toFixed(5)+'</p><p><b>Matched</b> '+esc(r.matched.join(", ")||"None")+'</p><p><b>Not detected</b> '+esc(r.missing.join(", ")||"None")+'</p><b>Anonymised Kaggle résumé</b><p>'+esc(r.profile.text)+'</p>';
+      '<p>Skill points '+r.points+' · Cosine similarity '+r.similarity.toFixed(5)+'</p><p><b>Matched</b> '+esc(r.matched.join(", ")||"None")+'</p><p><b>Not detected</b> '+esc(r.missing.join(", ")||"None")+'</p><b>Original Kaggle résumé · extracted text</b><p>'+esc(r.profile.text)+'</p>';
     cell.querySelector(".resume").onclick=()=>{
-      const url=URL.createObjectURL(summaryPDF(r.profile,role.industry));
       const link=document.createElement("a");
-      link.href=url;
+      link.href=r.profile.pdf;
       link.download="HireLens-"+r.profile.id.replace(" ","-")+".pdf";
       link.click();
-      setTimeout(()=>URL.revokeObjectURL(url),1000);
     };
   });
   $("again").focus({preventScroll:true});
 }
-demo.roles.forEach(r=>$("role").add(new Option(r.industry)));
+demo.roles.forEach((r,i)=>$("role").add(new Option(r.industry,i)));
 tiers.forEach((t,i)=>$(i===2?"optional":"skills").insertAdjacentHTML("beforeend",'<div class="label">'+t+'</div><div class="tags" id="tier'+i+'"></div>'));
 $("position").oninput=ready;
-$("role").onchange=e=>preset(e.target.selectedIndex);
+$("role").onchange=e=>preset(Number(e.target.value));
 $("degree").onchange=resetWeights;
 $("language").oninput=resetWeights;
-$("reset").onclick=()=>preset($("role").selectedIndex);
+$("reset").onclick=()=>preset(Number($("role").value));
 preset(0);

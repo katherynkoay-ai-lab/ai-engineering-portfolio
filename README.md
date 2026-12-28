@@ -6,11 +6,13 @@ I build NLP applications that show the evidence behind a model’s output. This 
 
 **[Launch the interactive HireLens demo](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/hirelens/)**
 
-Explore 24 industries from the [Kaggle Resume Dataset](https://www.kaggle.com/datasets/snehaanbhawal/resume-dataset). Choose **Rank candidates**, open a profile to see its score breakdown and download its anonymised summary as a PDF.
+Explore 2,484 original PDFs in 24 industries from [Snehaan Bhawal’s Kaggle Resume Dataset, version 1](https://www.kaggle.com/datasets/snehaanbhawal/resume-dataset/versions/1). Choose **Rank candidates**, select a profile to review its score and download its original PDF. **Explore Kaggle résumés** also lists the one Business Development PDF without readable text. The ranker skips that document.
 
-The public demo uses 2,392 summaries derived from 2,484 PDFs. It keeps only predefined skill, degree and language terms common to groups of at least three records in the same industry. It skips 92 documents with no retained terms. Profile labels are independent of the original filenames. Identical summaries tie. Removing details changes the input and may change rank order. The original documents and text embeddings stay private.
+The PDFs are unchanged, including documents flagged during screening. They may contain personal information or external links. Profile labels replace filenames and do not anonymise the documents. The source lists CC0 and credits LiveCareer. Use this demonstration for technical evaluation only.
 
-The demo runs entirely in your browser. Preset titles use precomputed MiniLM scores. Custom titles run the pinned all-MiniLM-L6-v2 ONNX model locally against embeddings of the anonymised summaries. First use downloads approximately 100 MB from Hugging Face and jsDelivr. Browser preprocessing uses English stop words and a small lemma lookup, so scores may differ from contextual spaCy preprocessing. A failed model download leaves preset titles available. Skills, weights, batch normalization, comparisons and CSV exports run locally. No personal documents or uploads are needed. Scores are relative text matches and do not predict job performance.
+The demo runs entirely in your browser. Preset titles use precomputed MiniLM scores. Custom titles run the pinned all-MiniLM-L6-v2 ONNX model locally against embeddings of the selected group. First use downloads approximately 100 MB from Hugging Face and jsDelivr. Browser preprocessing uses English stop words and a small lemma lookup, so scores may differ from contextual spaCy preprocessing. A failed model download leaves preset titles available. Skills, weights, batch normalization, comparisons and CSV exports run locally. No personal documents or uploads are needed. Scores are relative text matches and do not predict job performance.
+
+Run `node --test tests/hirelens.test.mjs` to check the document mappings, original PDF digests, ranking order and model vector dimensions.
 
 ## Earlier ranking experiments
 
