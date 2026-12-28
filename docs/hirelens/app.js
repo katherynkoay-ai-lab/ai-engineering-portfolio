@@ -11,14 +11,14 @@ let generation=0;
 async function scoringRole(){
   const selected=titlePreset();
   if(selected===role)return role;
-  if(selected)return {...role,similarity:selected.similarity};
+
   const title=positionTitle();
-  const {similarities}=await import("./minilm.js");
-  return {...role,similarity:await similarities(title)};
+  const {similarities}=await import("./minilm.js?v=anonymous1");
+  return {...role,similarity:await similarities(title,role.profiles,demo.roles.indexOf(selected))};
 }
 const langs=()=>split($("language").value);
 const degree=()=>$("degree").value;
-const count=demo.profiles.length;
+let count;
 function cards(items) {
   const icons=["M5 3h10l4 4v14H5z M14 3v5h5 M9 12h6 M9 16h6","M3 7h18v13H3z M9 7V4h6v3 M3 12h18 M12 11v3","M3 6l2 2 4-4 M12 6h9 M3 14l2 2 4-4 M12 14h9 M12 20h9"];
   $("cards").innerHTML=items.map(([label,value],i)=>'<div><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[i]+'"/></svg>'+label+'</span><strong>'+esc(value)+'</strong></div>').join("");
@@ -58,6 +58,10 @@ function tags(i) {
 }
 function preset(index){
   role=demo.roles[index];
+  count=role.profiles.length;
+  $("available").textContent=count+" anonymised summaries · "+(role.total-count)+" skipped";
+  $("profiles").innerHTML=role.profiles.map(p=>'<b>'+p.id+'</b><p>'+esc(p.text)+'</p>').join("");
+  $("examples").open=false;
   $("role").selectedIndex=index;
   $("position").value=role.title;
   groups=role.groups.map(g=>g.slice());
@@ -89,12 +93,12 @@ async function render(){
   }
   if(version!==generation)return;
   const rows=rank(scoring,groups,degree(),langs(),weights);
-  cards([["Processed",count],["Ranked",count],["Skipped",0]]);
+  cards([["Processed",role.total],["Ranked",count],["Skipped",role.total-count]]);
   $("intro").hidden=true;
   $("state").innerHTML='<div class="complete"><b>✓ &nbsp; Ranking complete</b><button id="again">Re-rank candidates</button></div>';
   $("again").onclick=render;
   const result=$("results");result.hidden=false;
-  result.innerHTML='<div class="line"><h2>Ranked candidates</h2><button id="csv">↓ &nbsp; Download results</button></div><p>'+esc(positionTitle())+(titlePreset()?"":" · MiniLM")+' · Scores are relative to this batch. Select a profile to review its score.</p><div class="scroll"><table><thead><tr><th>Rank</th><th>Candidate</th><th>Score</th><th>Must-haves</th></tr></thead><tbody>'+
+  result.innerHTML='<div class="line"><h2>Ranked candidates</h2><button id="csv">↓ &nbsp; Download results</button></div><p>'+esc(positionTitle())+(titlePreset()?"":" · MiniLM")+' · Scores use anonymised summaries only. Identical scores are tied. Select a profile to review its score.</p><div class="scroll"><table><thead><tr><th>Rank</th><th>Candidate</th><th>Score</th><th>Must-haves</th></tr></thead><tbody>'+
     rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td><button class="profile" aria-expanded="false">'+r.profile.id+'</button></td><td><meter min="0" max="1" value="'+r.score+'"></meter> '+r.score.toFixed(3)+'</td><td>'+(groups[0].length?r.must+"/"+groups[0].length:"—")+'</td></tr>').join("")+'</tbody></table></div>';
   $("csv").onclick=()=>download(rows);
   result.querySelectorAll("tbody tr").forEach((tr,i)=>tr.onclick=()=>{
@@ -106,20 +110,28 @@ async function render(){
     const r=rows[i],other=rows[i?i-1:1],gap=Math.abs(other.score-r.score);
     const delta=r.parts.map((v,k)=>i?other.parts[k]-v:v-other.parts[k]);
     const factor=titles[delta.indexOf(Math.max(...delta))];
-    const context=gap<1e-10?"Shared score.":gap.toPrecision(4)+" points "+(i?"behind rank "+i:"ahead of rank 2")+". Largest advantage for the higher score: "+factor.toLowerCase()+".";
+    const tied=rows.some(item=>item!==r && Math.abs(item.score-r.score)<1e-10);
+    const context=tied?"Shared score. Order within a tie has no significance.":gap.toPrecision(4)+" points "+(i?"behind rank "+i:"ahead of rank 2")+". Largest advantage for the higher score: "+factor.toLowerCase()+".";
     const detail=tr.parentNode.insertRow(tr.sectionRowIndex+1);detail.className="detail";
     const cell=detail.insertCell();cell.colSpan=4;
-    const file=r.profile.id.toLowerCase().replace(" ","-")+".pdf";
+
     cell.innerHTML='<div class="line"><b>Score breakdown · '+r.score.toFixed(5)+'</b>'+
-      '<a class="resume" href="resumes/'+file+'" download="HireLens-'+file+'" aria-label="Download résumé for '+r.profile.id+' (PDF)">↓ &nbsp; Download résumé (PDF)</a></div><p>'+context+'</p>'+
+      '<button class="resume" aria-label="Download anonymised résumé for '+r.profile.id+' (PDF)">↓ &nbsp; Download résumé (PDF)</button></div><p>'+context+'</p>'+
       titles.map((t,j)=>'<div class="factor"><span>'+t+'</span><span>'+(weights[j]?r.values[j].toFixed(4)+" × "+weights[j]+"% = "+r.parts[j].toFixed(5):"Off")+'</span></div>').join("")+
-      '<p>Skill points '+r.points+' · Cosine similarity '+r.similarity.toFixed(5)+'</p><p><b>Matched</b> '+esc(r.matched.join(", ")||"None")+'</p><p><b>Not detected</b> '+esc(r.missing.join(", ")||"None")+'</p><b>Synthetic résumé</b><p>'+esc(r.profile.text)+'</p>';
+      '<p>Skill points '+r.points+' · Cosine similarity '+r.similarity.toFixed(5)+'</p><p><b>Matched</b> '+esc(r.matched.join(", ")||"None")+'</p><p><b>Not detected</b> '+esc(r.missing.join(", ")||"None")+'</p><b>Anonymised Kaggle résumé</b><p>'+esc(r.profile.text)+'</p>';
+    cell.querySelector(".resume").onclick=()=>{
+      const url=URL.createObjectURL(summaryPDF(r.profile,role.industry));
+      const link=document.createElement("a");
+      link.href=url;
+      link.download="HireLens-"+r.profile.id.replace(" ","-")+".pdf";
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+    };
   });
   $("again").focus({preventScroll:true});
 }
 demo.roles.forEach(r=>$("role").add(new Option(r.industry)));
 tiers.forEach((t,i)=>$(i===2?"optional":"skills").insertAdjacentHTML("beforeend",'<div class="label">'+t+'</div><div class="tags" id="tier'+i+'"></div>'));
-$("profiles").innerHTML=demo.profiles.map(p=>'<b>'+p.id+'</b><p>'+esc(p.text)+'</p>').join("");
 $("position").oninput=ready;
 $("role").onchange=e=>preset(e.target.selectedIndex);
 $("degree").onchange=resetWeights;

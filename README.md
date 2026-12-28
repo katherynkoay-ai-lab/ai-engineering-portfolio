@@ -6,9 +6,11 @@ I build NLP applications that show the evidence behind a model’s output. This 
 
 **[Launch the interactive HireLens demo](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/hirelens/)**
 
-Explore 16 fictional résumés across four role presets. Select **Rank candidates**, open a profile to see the contribution of each factor, then adjust the criteria and run again. Try Finance and Healthcare to see how the same documents score for different roles.
+Explore 24 industries from the [Kaggle Resume Dataset](https://www.kaggle.com/datasets/snehaanbhawal/resume-dataset). Choose **Rank candidates**, open a profile to see its score breakdown and download its anonymised summary as a PDF.
 
-The demo runs entirely in your browser. Preset titles use precomputed MiniLM scores. Custom titles run the pinned all-MiniLM-L6-v2 ONNX model locally against embeddings of the 16 fictional profiles. First use downloads approximately 100 MB from Hugging Face and jsDelivr. Browser preprocessing uses English stop words and a small lemma lookup, so scores may differ from contextual spaCy preprocessing. A failed model download leaves preset titles available. Skills, weights, batch normalization, comparisons and CSV exports run locally. No personal documents or uploads are needed. Scores are relative text matches and do not predict job performance.
+The public demo uses 2,392 summaries derived from 2,484 PDFs. It keeps only predefined skill, degree and language terms common to groups of at least three records in the same industry. It skips 92 documents with no retained terms. Profile labels are independent of the original filenames. Identical summaries tie. Removing details changes the input and may change rank order. The original documents and text embeddings stay private.
+
+The demo runs entirely in your browser. Preset titles use precomputed MiniLM scores. Custom titles run the pinned all-MiniLM-L6-v2 ONNX model locally against embeddings of the anonymised summaries. First use downloads approximately 100 MB from Hugging Face and jsDelivr. Browser preprocessing uses English stop words and a small lemma lookup, so scores may differ from contextual spaCy preprocessing. A failed model download leaves preset titles available. Skills, weights, batch normalization, comparisons and CSV exports run locally. No personal documents or uploads are needed. Scores are relative text matches and do not predict job performance.
 
 ## Earlier ranking experiments
 

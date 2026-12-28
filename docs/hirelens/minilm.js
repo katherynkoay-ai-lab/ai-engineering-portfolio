@@ -1,4 +1,4 @@
-// Browser-only inference for synthetic profiles. No title enters a network request.
+// Browser-only inference for anonymised summaries. No title enters a network request.
 const source="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/";
 const runtime="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
 const modelHash="6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452";
@@ -13,7 +13,7 @@ async function init(){
     import("https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.wasm.min.mjs"),
     get(source+"onnx/model.onnx").then(r=>r.arrayBuffer()),
     get(source+"vocab.txt").then(r=>r.text()),
-    get("./vectors.json").then(r=>r.json())
+    get("./anonymous-vectors.json").then(r=>r.json())
   ]);
   const digest=new Uint8Array(await crypto.subtle.digest("SHA-256",model));
   if([...digest].map(n=>n.toString(16).padStart(2,"0")).join("")!==modelHash)throw Error("Invalid model");
@@ -33,7 +33,16 @@ function wordPieces(word,ids){
   }
   return parts;
 }
-export async function similarities(title){
+function compare(features,profiles,vector){
+  const norm=Math.hypot(...vector);
+  if(!norm)throw Error("Invalid title embedding");
+  return profiles.map(p=>features.vectors[p.vector].reduce((sum,x,i)=>sum+x*vector[i],0)/norm);
+}
+export async function similarities(title,profiles,presetIndex){
+  if(presetIndex>=0){
+    const data=await get("./anonymous-vectors.json").then(r=>r.json());
+    return compare(data,profiles,data.titles[presetIndex]);
+  }
   resources??=init().catch(e=>{resources=null;throw e});
   const {ort,session,features,ids}=await resources;
   const words=title.replace(/[^\p{L}\p{N}_\s]/gu,"").split(/\s+/)
@@ -51,5 +60,5 @@ export async function similarities(title){
   for(let i=0;i<hidden.length;i++)vector[i%384]+=hidden[i];
   const norm=Math.hypot(...vector);
   if(!norm||hidden.length!==tokens.length*384)throw Error("Unexpected MiniLM output");
-  return features.vectors.map(v=>v.reduce((sum,x,i)=>sum+x*vector[i],0)/norm);
+  return compare(features,profiles,vector);
 }

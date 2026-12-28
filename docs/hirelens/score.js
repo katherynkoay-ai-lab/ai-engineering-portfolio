@@ -7,7 +7,7 @@ function hasPhrase(text, skill) {
 }
 function rank(role, groups, degree, languages, weights) {
   const preset = role === demo.roles[0] && JSON.stringify(groups) === JSON.stringify(role.groups);
-  const rows = demo.profiles.map((profile,i) => {
+  const rows = role.profiles.map((profile,i) => {
     const matched = [], missing = [];
     let points = 0, must = 0;
     groups.forEach((skills,tier) => skills.forEach((skill,j) => {

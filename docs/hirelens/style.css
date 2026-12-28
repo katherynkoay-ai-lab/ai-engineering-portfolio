@@ -57,3 +57,5 @@ footer{margin-top:28px;font-size:14px}a{color:var(--blue)}.mobile{display:none}
 
 .cards strong,#results p{overflow-wrap:anywhere}
 .cards>div{min-width:0}
+
+.notice{font-size:14px;margin:20px 0}.scroll{max-height:65vh}.scroll th{position:sticky;top:0}
