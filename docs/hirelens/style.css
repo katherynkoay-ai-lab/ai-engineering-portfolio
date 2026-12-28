@@ -54,3 +54,6 @@ footer{margin-top:28px;font-size:14px}a{color:var(--blue)}.mobile{display:none}
 @media(max-width:1050px){.cards>div{padding:12px}.cards strong{font-size:18px}.badge{display:none}}
 @media(max-width:820px){body{display:flex;flex-direction:column}main{order:-1;padding:28px 16px}aside{height:auto;position:static;padding:24px}.mobile{display:inline-block;margin-top:12px}h1{font-size:28px}.cards{gap:8px}aside .mobile{color:white;display:block;padding:10px 0}}
 @media(max-width:560px){.cards{grid-template-columns:1fr 1fr}.cards>div:nth-child(2){grid-area:1/1/2/3}.steps{grid-template-columns:1fr}th,td{padding:6px;font-size:13px}meter{display:block}.review button{width:100%}.factor{gap:4px}.scroll{max-width:100%}}
+
+.cards strong,#results p{overflow-wrap:anywhere}
+.cards>div{min-width:0}

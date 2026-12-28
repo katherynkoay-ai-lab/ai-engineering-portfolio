@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>HireLens · Interactive candidate ranking</title>
 <link rel="stylesheet" href="style.css">
-<script defer src="profiles.js"></script><script defer src="score.js"></script><script defer src="app.js"></script>
+<script defer src="profiles.js"></script><script defer src="score.js"></script><script defer src="app.js?v=title2"></script>
 </head>
 <body>
 <aside id="sidebar">
@@ -15,7 +15,7 @@
 <label for="role">Industry</label><select id="role"></select>
 <small>16 fictional profiles · No uploads</small>
 <h2>Job requirements</h2>
-<label for="position">Position title</label><select id="position"></select>
+<label for="position">Position title</label><input id="position" type="text" maxlength="100" placeholder="e.g. Analytics Engineer" required aria-describedby="titleHint"><small id="titleHint"></small>
 <small>Type a skill and press Enter to add it.</small>
 <div id="skills"></div>
 <details><summary>Additional criteria</summary>
@@ -39,7 +39,7 @@
 <section id="results" hidden></section>
 <details class="panel" id="examples"><summary>Explore the 16 synthetic résumés</summary><div id="profiles"></div></details>
 <details class="panel"><summary>How ranking works</summary>
-<p>Choose one of four titles. HireLens uses the same 16 fictional documents for every role. The private pipeline computed MiniLM title similarities, education, languages and the default Data Engineer skill matches in advance. Your browser recalculates the ranking when you run it.</p>
+<p>Edit the position title or use a preset. Custom titles use word-frequency cosine similarity in the browser. HireLens uses the same 16 fictional documents for every role. The private pipeline computed MiniLM title similarities, education, languages and the default Data Engineer skill matches in advance. Your browser recalculates the ranking when you run it.</p>
 <p>Edited skills and other presets use phrase matching. The first five must-haves earn 5 points each, then 4. Preferred skills earn 3 each, then 2. Optional skills earn 1 each. A missing must-have does not exclude a profile.</p>
 <p>Skill points and similarity are divided by their respective batch maxima when positive. Education and languages earn 1 for meeting the minimum and matching all requested languages, respectively. The weighted sum is the final score. Scores do not predict job performance.</p>
 <p>All inputs stay in this tab. Use fictional criteria only. Refresh to clear changes.</p></details>
