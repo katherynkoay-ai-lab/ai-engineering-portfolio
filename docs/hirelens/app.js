@@ -7,25 +7,14 @@ const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll
 let role,groups,weights;
 const positionTitle=()=>$("position").value.trim();
 const titlePreset=()=>demo.roles.find(r=>lower(r.title)===lower(positionTitle()));
-function words(text){
-  const counts=new Map();
-  for(const word of lower(text).match(/[\p{L}\p{N}+#]+/gu)||[]){
-    counts.set(word,(counts.get(word)||0)+1);
-  }
-  return counts;
-}
-function scoringRole(){
+let generation=0;
+async function scoringRole(){
   const selected=titlePreset();
   if(selected===role)return role;
   if(selected)return {...role,similarity:selected.similarity};
-  const query=words(positionTitle());
-  const norm=m=>Math.hypot(...m.values());
-  const similarity=demo.profiles.map(profile=>{
-    const doc=words(profile.text);
-    const dot=[...query].reduce((sum,[word,n])=>sum+n*(doc.get(word)||0),0);
-    return dot/(norm(query)*norm(doc)||1);
-  });
-  return {...role,similarity};
+  const title=positionTitle();
+  const {similarities}=await import("./minilm.js");
+  return {...role,similarity:await similarities(title)};
 }
 const langs=()=>split($("language").value);
 const degree=()=>$("degree").value;
@@ -35,14 +24,15 @@ function cards(items) {
   $("cards").innerHTML=items.map(([label,value],i)=>'<div><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[i]+'"/></svg>'+label+'</span><strong>'+esc(value)+'</strong></div>').join("");
 }
 function ready() {
+  generation++;
   $("results").hidden=true;
   $("intro").hidden=false;
   cards([["Résumés",count],["Position",positionTitle()||"Set a title"],["Must-haves",groups[0].length]]);
   const all=groups.flat().map(lower);
   const total=weights.reduce((a,b)=>a+b,0);
   $("total").textContent="Total "+total.toFixed(1)+"% of 100%";
-  $("titleHint").textContent=titlePreset()?"MiniLM similarity for this preset title.":positionTitle()?"Custom title · Word matching replaces MiniLM. Review the skills below.":"Enter a position title.";
-  const error=!words(positionTitle()).size?"Enter a position title.":!all.length?"Add at least one skill.":new Set(all).size!==all.length?"Assign each skill to only one group.":weights.some(n=>n<0||n>100)||Math.abs(total-100)>1e-6?"Adjust weights to total 100%.":"";
+  $("titleHint").textContent=titlePreset()?"MiniLM similarity for this preset title.":positionTitle()?"MiniLM runs locally. First custom ranking downloads about 100 MB.":"Enter a position title.";
+  const error=!/[\p{L}]/u.test(positionTitle())?"Enter a position title.":!all.length?"Add at least one skill.":new Set(all).size!==all.length?"Assign each skill to only one group.":weights.some(n=>n<0||n>100)||Math.abs(total-100)>1e-6?"Adjust weights to total 100%.":"";
   const summary=[role.industry,degree()||"No degree required",langs().join(", ")||"No language required"].join(" · ");
   $("state").innerHTML='<div class="review"><b>'+(error?"Check requirements":"Ready to rank")+'</b><p>'+esc(error||summary)+'</p><button id="run" '+(error?"disabled":"")+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9h6v11z M9 20V4h6v16z M15 20V12h6v8z"/></svg>Rank candidates</button></div>';
   $("run").onclick=render;
@@ -81,14 +71,30 @@ function download(rows){
   const url=URL.createObjectURL(new Blob([data.map(r=>r.join(",")).join("\r\n")],{type:"text/csv"}));
   const a=document.createElement("a");a.href=url;a.download="hirelens-synthetic.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-function render(){
-  const rows=rank(scoringRole(),groups,degree(),langs(),weights);
+async function render(){
+  const version=++generation;
+  if(!titlePreset()){
+    $("results").hidden=true;
+    $("state").innerHTML='<div class="review">Preparing MiniLM and scoring this title locally…</div>';
+  }
+  let scoring;
+  try{scoring=await scoringRole()}
+  catch(error){
+    if(version!==generation)return;
+    console.error(error);
+    ready();
+    $("state").querySelector("p").textContent="MiniLM could not load. Check your connection and retry, or choose a preset title.";
+    $("state").querySelector("b").textContent="Ranking unavailable";
+    return;
+  }
+  if(version!==generation)return;
+  const rows=rank(scoring,groups,degree(),langs(),weights);
   cards([["Processed",count],["Ranked",count],["Skipped",0]]);
   $("intro").hidden=true;
   $("state").innerHTML='<div class="complete"><b>✓ &nbsp; Ranking complete</b><button id="again">Re-rank candidates</button></div>';
   $("again").onclick=render;
   const result=$("results");result.hidden=false;
-  result.innerHTML='<div class="line"><h2>Ranked candidates</h2><button id="csv">↓ &nbsp; Download results</button></div><p>'+esc(positionTitle())+(titlePreset()?"":" · Word matching")+' · Scores are relative to this batch. Select a profile to review its score.</p><div class="scroll"><table><thead><tr><th>Rank</th><th>Candidate</th><th>Score</th><th>Must-haves</th></tr></thead><tbody>'+
+  result.innerHTML='<div class="line"><h2>Ranked candidates</h2><button id="csv">↓ &nbsp; Download results</button></div><p>'+esc(positionTitle())+(titlePreset()?"":" · MiniLM")+' · Scores are relative to this batch. Select a profile to review its score.</p><div class="scroll"><table><thead><tr><th>Rank</th><th>Candidate</th><th>Score</th><th>Must-haves</th></tr></thead><tbody>'+
     rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td><button class="profile" aria-expanded="false">'+r.profile.id+'</button></td><td><meter min="0" max="1" value="'+r.score+'"></meter> '+r.score.toFixed(3)+'</td><td>'+(groups[0].length?r.must+"/"+groups[0].length:"—")+'</td></tr>').join("")+'</tbody></table></div>';
   $("csv").onclick=()=>download(rows);
   result.querySelectorAll("tbody tr").forEach((tr,i)=>tr.onclick=()=>{

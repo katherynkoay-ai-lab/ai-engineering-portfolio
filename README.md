@@ -8,7 +8,7 @@ I build NLP applications that show the evidence behind a model’s output. This 
 
 Explore 16 fictional résumés across four role presets. Select **Rank candidates**, open a profile to see the contribution of each factor, then adjust the criteria and run again. Try Finance and Healthcare to see how the same documents score for different roles.
 
-The demo runs entirely in your browser. It uses precomputed MiniLM similarities and extraction outputs from the private application for this fixed synthetic cohort. Skills, weights, batch normalization, comparisons and CSV exports run locally. No personal documents or uploads are needed. Scores are relative text matches and do not predict job performance.
+The demo runs entirely in your browser. Preset titles use precomputed MiniLM scores. Custom titles run the pinned all-MiniLM-L6-v2 ONNX model locally against embeddings of the 16 fictional profiles. First use downloads approximately 100 MB from Hugging Face and jsDelivr. Browser preprocessing uses English stop words and a small lemma lookup, so scores may differ from contextual spaCy preprocessing. A failed model download leaves preset titles available. Skills, weights, batch normalization, comparisons and CSV exports run locally. No personal documents or uploads are needed. Scores are relative text matches and do not predict job performance.
 
 ## Earlier ranking experiments
 
