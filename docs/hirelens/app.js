@@ -96,7 +96,7 @@ async function preset(index){
   resetWeights();
 }
 function download(rows,scope){
-  const data=[["Profile","Score","Skill points","Must-haves","Similarity","Education match","Language match"],...rows.map(r=>[r.profile.id,r.score,r.points,r.must,r.similarity,r.education,r.language])];
+  const data=[["Profile","Match Score (100)","Raw Model Score","Skill points","Must-haves","Similarity","Education match","Language match"],...rows.map(r=>[r.profile.id,points(r.score),r.score,r.points,r.must,r.similarity,r.education,r.language])];
   const url=URL.createObjectURL(new Blob([data.map(r=>r.join(",")).join("\r\n")],{type:"text/csv"}));
   const a=document.createElement("a");a.href=url;a.download="hirelens-"+scope+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
@@ -118,9 +118,9 @@ async function render(){
   }
   if(version!==generation)return;
   const rows=rank(scoring,groups,degree(),langs(),weights);
-  cards([["Processed",role.total],["Ranked",count],["Skipped",role.total-count]]);
+
   $("intro").hidden=true;
-  $("state").innerHTML='<div class="complete"><b>✓ &nbsp; Ranking complete</b><button id="again">Re-rank candidates</button></div>';
+  $("state").innerHTML='<div class="complete"><b>✓ &nbsp; '+count+' of '+role.total+' ranked · '+(role.total-count)+' skipped</b><button id="again">Re-rank</button></div>';
   $("again").onclick=render;
   reviewBatch(rows);
   $("again").focus({preventScroll:true});

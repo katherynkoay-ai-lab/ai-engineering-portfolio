@@ -45,3 +45,11 @@ test("Every Kaggle record has its original PDF, including the skipped file", () 
   }
   assert.equal(digest.digest("hex"),"bfe38892ff6e820a5f4ee3e8a4c41e3f77d9e32aa2e643ee9b1bdfd16fb3ed7c");
 });
+
+test("One-decimal score thresholds include the displayed boundary without changing raw values", () => {
+  const points = runInNewContext(read("review.js") + "\npoints");
+  const raw = [0.7259056048827834, 0.3625, 0.72549];
+  assert.deepEqual(raw.map(points), ["72.6", "36.3", "72.5"]);
+  assert.deepEqual(raw.filter(value => Number(points(value)) >= 72.6), [raw[0]]);
+  assert.equal(raw[0], 0.7259056048827834);
+});

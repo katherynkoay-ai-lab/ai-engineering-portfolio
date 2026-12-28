@@ -141,3 +141,29 @@ body:has(dialog[open]){overflow:hidden}
   .exportBar select{min-width:0;flex:1 1 190px}
   .exportBar button{flex:1 0 auto}
 }
+
+/* Give completed rankings priority over the introductory summary. */
+main:has(#results:not([hidden])) {padding-top:24px}
+main:has(#results:not([hidden])) :is(#cards,header p){display:none}
+.complete{margin-top:12px;padding:6px 12px;font-size:14px}
+#results .line{margin:12px 0 4px}
+#results p{font-size:14px;margin:4px 0}
+#results .tools{margin:6px 0;gap:6px}
+#results .compareTools{padding:4px 10px}
+#results .filters label{margin:6px 0 0}
+#results .scroll{margin:6px 0 16px}
+#results .scroll[hidden]{display:none}
+#toggleFilters{display:none}
+#results:has(.scroll[hidden]) #count{background:white;border-left:4px solid var(--blue);padding:14px}
+@media(max-width:820px){
+  #toggleFilters{display:block;width:100%;background:white;color:var(--navy);box-shadow:none;margin:10px 0;text-align:left}
+  #toggleFilters:after{content:"＋";float:right}
+  #toggleFilters[aria-expanded=true]:after{content:"−"}
+  #toggleFilters[aria-expanded=false]+#filterPanel{display:none}
+  #results .exportBar{display:grid;grid-template-columns:minmax(0,1fr);width:100%;gap:6px}
+  #results .exportBar :is(select,button){width:100%;min-width:0;font-size:16px}
+  #results .compareTools span{flex:1 1 135px}
+  #results .compareTools button{padding:6px 10px}
+  .complete{font-size:13px;gap:4px}
+  .complete button{min-height:44px;padding-inline:10px}
+}

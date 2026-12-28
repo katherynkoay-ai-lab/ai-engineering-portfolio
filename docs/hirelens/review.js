@@ -80,8 +80,9 @@ function reviewBatch(rows){
   result.hidden=false;
   result.innerHTML=`
     <div class="line"><h2>Ranked candidates</h2><div class="exportBar"><select aria-label="CSV export scope" id="scope"><option value="filtered"></option><option value="all"></option><option value="saved"></option></select><button id="csv">↓ Export CSV</button></div></div>
-    <p>${esc(positionTitle())} · Relative score out of 100. Scores compare this batch only and do not predict hiring success. Filters preserve original ranks.</p>
-    <div class="filters">
+    <p>${esc(positionTitle())} · Scores are relative to this batch and do not predict hiring success.</p>
+    <button id="toggleFilters" aria-controls="filterPanel" aria-expanded="false">Filters and shortlist</button>
+    <div id="filterPanel"><div class="filters">
       <label>Candidate ID<input id="query" type="search" placeholder="Search profiles"></label>
       <label>Min. score<input id="minimum" type="number" min="0" max="100" step="0.1" placeholder="Any"></label>
       <label>Must-haves<select id="coverage" ${total?"":"disabled"}><option value="0">Any</option>${groups[0].map((_,i)=>'<option value="'+(i+1)+'">At least '+(i+1)+' of '+total+'</option>').join("")}</select></label>
@@ -89,10 +90,14 @@ function reviewBatch(rows){
     </div>
     <div class="tools"><label><input type="checkbox" id="onlySaved"> Show shortlisted only <span id="savedCount"></span></label>
     <button id="clear">Clear filters</button><button id="forget">Clear shortlist</button></div>
-    <small id="retention"></small>
+    <small id="retention"></small></div>
     <div class="tools compareTools"><span>Compare 2–3 profiles using the checkboxes.</span><button id="unselect" hidden>Clear selection</button><button id="compare" disabled>Compare</button></div>
     <p id="count" role="status"></p>
     <div class="scroll"><table><thead><tr><th>Rank</th><th>Candidate</th><th>Score / 100</th><th>Must-haves</th><th>Shortlist</th><th>Compare</th></tr></thead><tbody id="list"></tbody></table></div>`;
+  $("toggleFilters").onclick=()=>{
+    const open=$("toggleFilters").getAttribute("aria-expanded")==="true";
+    $("toggleFilters").setAttribute("aria-expanded",String(!open));
+  };
   let filtered=[];
   const shortlisted=()=>rows.filter(r=>saved.has(r.profile.id));
   const exportRows=()=>({all:rows,filtered,saved:shortlisted()})[$("scope").value];
@@ -116,17 +121,20 @@ function reviewBatch(rows){
     const query=lower($("query").value);
     const visible=rows.map((r,i)=>({r,i})).filter(({r})=>
       lower(r.profile.id).includes(query) && (!$("onlySaved").checked||saved.has(r.profile.id)) &&
-      ($("minimum").value===""||r.score*100>=Number($("minimum").value)) && r.must>=Number($("coverage").value));
+      ($("minimum").value===""||Number(points(r.score))>=Number($("minimum").value)) && r.must>=Number($("coverage").value));
     visible.sort((a,b)=>key(b.r)-key(a.r));
     $("list").closest(".scroll").scrollTop=0;
     filtered=visible.map(item=>item.r);
     summary();
+    const active=[query,$("minimum").value,Number($("coverage").value),$("onlySaved").checked,$("order").selectedIndex].filter(Boolean).length;
+    $("toggleFilters").textContent="Filters and shortlist"+(active?" ("+active+" active)":"");
     const empty=$("onlySaved").checked&&!saved.size
       ?"Your shortlist is empty. Turn off Show shortlisted only, then use ☆ Shortlist on a profile."
-      :query?"No matching ID. Try fewer digits or clear the filters."
-      :"No matches. Lower the minimum score or must-have count, or clear the filters.";
+      :query&&!rows.some(r=>lower(r.profile.id).includes(query))?"No matching ID. Try fewer digits or clear the filters."
+      :"No candidates meet your current filters. Adjust the criteria or clear the filters.";
     $("count").textContent=visible.length?visible.length+" of "+rows.length+" · Select a profile to review.":empty;
     $("list").closest(".scroll").hidden=!visible.length;
+    if(!visible.length)$("toggleFilters").setAttribute("aria-expanded","true");
     $("list").innerHTML=visible.map(({r,i})=>`<tr data-index="${i}">
       <td data-name="Rank">#${i+1}</td><td><button class="profile">${r.profile.id}</button></td>
       <td data-name="Score"><meter min="0" max="1" value="${r.score}"></meter> ${points(r.score)}</td>
