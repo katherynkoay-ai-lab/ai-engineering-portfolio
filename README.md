@@ -2,7 +2,7 @@
 
 I build NLP applications that show the evidence behind a model’s output. This portfolio brings together interactive examples, design decisions and evaluation results.
 
-## HireLens · Explainable résumé ranking
+## HireLens - Intelligent Resume Parser (NLP)
 
 **[Launch the interactive HireLens demo](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/hirelens/)**
 

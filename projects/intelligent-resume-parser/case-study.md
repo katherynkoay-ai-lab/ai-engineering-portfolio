@@ -1,4 +1,6 @@
-# HireLens | Why did this profile rank first?
+# HireLens - Intelligent Resume Parser (NLP)
+
+## Why did this profile rank first?
 
 [Open HireLens](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/hirelens/) · [Architecture](architecture.md) · [Evaluation](evaluation.md) · [Decisions](decisions.md) · [Five-slide presentation (PDF)](HireLens-LinkedIn.pdf)
 
