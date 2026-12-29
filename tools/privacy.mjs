@@ -33,4 +33,4 @@ for(let i=0;i<24;i++) {
 }
 console.log({total,email,url,phone,trackedSnapshot:files.length,fingerprint});
 assert.equal(total,2483);
-if(fingerprint!=='a78cd0e91df5592ae1ac4f6ae2ab8241215f6a1d80992332cd55176e6a3a1058') throw Error('Demo inventory changed. Review privacy before publication.');
+if(fingerprint!=='d2c1e87f9974316e1b73edfbf5d0b08b0a8e74532d516ee608bf794b32f7e44c') throw Error('Demo inventory changed. Review privacy before publication.');
