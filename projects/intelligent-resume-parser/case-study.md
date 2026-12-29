@@ -4,7 +4,7 @@
 
 [Open HireLens](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/hirelens/) · [Architecture](architecture.md) · [Evaluation](evaluation.md) · [Decisions](decisions.md) · [Five-slide presentation (PDF)](HireLens-LinkedIn.pdf)
 
-I turned my MSc AI résumé parser into a tool for reviewing ranking evidence. A hiring team can inspect the contribution of each requirement, check the source PDF and see whether a different weighting changes the result.
+Recruiters often have to scan differently formatted résumés, compare qualifications across documents and explain why one profile made the shortlist. I built HireLens to reduce that manual work and make the criteria behind each ranking visible. A hiring team can inspect the contribution of each requirement, check the source PDF and see whether a different weighting changes the result.
 
 ![HireLens ranking workspace showing the requirements and ranked profiles](workspace.png)
 

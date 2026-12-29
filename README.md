@@ -4,6 +4,8 @@ I build NLP applications that show the evidence behind a model’s output. This 
 
 ## HireLens - Intelligent Resume Parser (NLP)
 
+HireLens aims to reduce time spent screening résumés, help recruiters compare candidates against the same job requirements and make shortlisting decisions easier to explain.
+
 **[Launch the interactive HireLens demo](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/hirelens/)**
 
 [Case study](projects/intelligent-resume-parser/case-study.md) | [Architecture](projects/intelligent-resume-parser/architecture.md) | [Evaluation](projects/intelligent-resume-parser/evaluation.md) | [Engineering decisions](projects/intelligent-resume-parser/decisions.md)
