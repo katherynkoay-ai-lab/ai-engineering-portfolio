@@ -8,6 +8,8 @@ I build NLP applications that show the evidence behind a model’s output. This 
 
 [Case study](projects/intelligent-resume-parser/case-study.md) | [Architecture](projects/intelligent-resume-parser/architecture.md) | [Evaluation](projects/intelligent-resume-parser/evaluation.md) | [Engineering decisions](projects/intelligent-resume-parser/decisions.md)
 
+[24-industry retrieval test, failure analysis and scalability](projects/intelligent-resume-parser/validation.md) | [Privacy and reviewer protocol](projects/intelligent-resume-parser/review.md)
+
 Why did a profile with fewer skill points rank first? Follow the score breakdown, then reproduce the reversal by changing two weights.
 
 Explore 2,484 original PDFs in 24 industries from [Snehaan Bhawal’s Kaggle Resume Dataset, version 1](https://www.kaggle.com/datasets/snehaanbhawal/resume-dataset/versions/1). Choose **Rank candidates**, select a profile to review its score and download its original PDF. **Explore Kaggle résumés** also lists the one Business Development PDF without readable text. The ranker skips that document.

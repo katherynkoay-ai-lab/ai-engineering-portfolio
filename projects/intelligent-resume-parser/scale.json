@@ -1,0 +1,39 @@
+{
+  "node": "v24.22.3",
+  "platform": "win32",
+  "unique": 2481,
+  "warmups": 2,
+  "repeats": 10,
+  "batches": [
+    {
+      "size": 10,
+      "medianMs": 0.97,
+      "maxMs": 1.16,
+      "rowsPerSecond": 10284
+    },
+    {
+      "size": 120,
+      "medianMs": 10.19,
+      "maxMs": 12.99,
+      "rowsPerSecond": 11781
+    },
+    {
+      "size": 1000,
+      "medianMs": 88.79,
+      "maxMs": 182.41,
+      "rowsPerSecond": 11262
+    },
+    {
+      "size": 2481,
+      "medianMs": 185.03,
+      "maxMs": 188.92,
+      "rowsPerSecond": 13409
+    },
+    {
+      "size": 5000,
+      "medianMs": 376.16,
+      "maxMs": 377.62,
+      "rowsPerSecond": 13292
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+local-review/
+*.csv
+*.jsonl
+*.parquet
+*.xlsx
+*.docx
+*.zip
+.env
+.env.*
+*.pem
+*.key
+uploads/
+exports/

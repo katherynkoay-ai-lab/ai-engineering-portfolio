@@ -1,0 +1,669 @@
+{
+  "count": 2483,
+  "unique": 2481,
+  "metricOrder": [
+    "ndcg5",
+    "precision5",
+    "recall10"
+  ],
+  "intervalOrder": [
+    "macroMean",
+    "p2.5",
+    "p97.5"
+  ],
+  "summary": {
+    "keyword": [
+      [
+        0.6323,
+        0.4845,
+        0.7663
+      ],
+      [
+        0.6333,
+        0.4917,
+        0.7667
+      ],
+      [
+        0.057,
+        0.0447,
+        0.0677
+      ]
+    ],
+    "semantic": [
+      [
+        0.6424,
+        0.5045,
+        0.777
+      ],
+      [
+        0.65,
+        0.5167,
+        0.775
+      ],
+      [
+        0.059,
+        0.0482,
+        0.0697
+      ]
+    ],
+    "hybrid": [
+      [
+        0.7084,
+        0.5594,
+        0.8459
+      ],
+      [
+        0.7,
+        0.5417,
+        0.8417
+      ],
+      [
+        0.067,
+        0.053,
+        0.079
+      ]
+    ],
+    "hybridMinusKeyword": [
+      [
+        0.0761,
+        -0.0122,
+        0.172
+      ],
+      [
+        0.0667,
+        -0.0083,
+        0.15
+      ],
+      [
+        0.0099,
+        0.0031,
+        0.0156
+      ]
+    ],
+    "hybridMinusSemantic": [
+      [
+        0.0661,
+        -0.0412,
+        0.1829
+      ],
+      [
+        0.05,
+        -0.0667,
+        0.1667
+      ],
+      [
+        0.008,
+        -0.0015,
+        0.0178
+      ]
+    ]
+  },
+  "queries": [
+    {
+      "title": "Data Engineer",
+      "positives": 120,
+      "scores": {
+        "keyword": [
+          0.33916,
+          0.2,
+          0.025
+        ],
+        "semantic": [
+          0.383566,
+          0.4,
+          0.016667
+        ],
+        "hybrid": [
+          0.33916,
+          0.2,
+          0.025
+        ]
+      },
+      "misses": {
+        "Business Development Manager": 1,
+        "Mechanical Engineer": 2,
+        "Digital Marketing Specialist": 1
+      }
+    },
+    {
+      "title": "Farm Manager",
+      "positives": 63,
+      "scores": {
+        "keyword": [
+          1,
+          1,
+          0.111111
+        ],
+        "semantic": [
+          0.514771,
+          0.6,
+          0.047619
+        ],
+        "hybrid": [
+          1,
+          1,
+          0.126984
+        ]
+      },
+      "misses": {}
+    },
+    {
+      "title": "Apparel Merchandiser",
+      "positives": 97,
+      "scores": {
+        "keyword": [
+          1,
+          1,
+          0.082474
+        ],
+        "semantic": [
+          0.66084,
+          0.8,
+          0.082474
+        ],
+        "hybrid": [
+          0.66084,
+          0.8,
+          0.092784
+        ]
+      },
+      "misses": {
+        "Sales Representative": 1
+      }
+    },
+    {
+      "title": "Art Director",
+      "positives": 103,
+      "scores": {
+        "keyword": [
+          0.16958,
+          0.2,
+          0.009709
+        ],
+        "semantic": [
+          0.485229,
+          0.4,
+          0.019417
+        ],
+        "hybrid": [
+          0.33916,
+          0.2,
+          0.009709
+        ]
+      },
+      "misses": {
+        "Graphic Designer": 3,
+        "Digital Marketing Specialist": 1
+      }
+    },
+    {
+      "title": "Aircraft Maintenance Technician",
+      "positives": 116,
+      "scores": {
+        "keyword": [
+          1,
+          1,
+          0.060345
+        ],
+        "semantic": [
+          1,
+          1,
+          0.086207
+        ],
+        "hybrid": [
+          1,
+          1,
+          0.077586
+        ]
+      },
+      "misses": {}
+    },
+    {
+      "title": "Accountant",
+      "positives": 118,
+      "scores": {
+        "keyword": [
+          0.639945,
+          0.6,
+          0.067797
+        ],
+        "semantic": [
+          1,
+          1,
+          0.084746
+        ],
+        "hybrid": [
+          1,
+          1,
+          0.084746
+        ]
+      },
+      "misses": {}
+    },
+    {
+      "title": "Automotive Technician",
+      "positives": 36,
+      "scores": {
+        "keyword": [
+          0,
+          0,
+          0
+        ],
+        "semantic": [
+          0,
+          0,
+          0.027778
+        ],
+        "hybrid": [
+          0,
+          0,
+          0.027778
+        ]
+      },
+      "misses": {
+        "Aircraft Maintenance Technician": 3,
+        "Mechanical Engineer": 2
+      }
+    },
+    {
+      "title": "Banking Associate",
+      "positives": 115,
+      "scores": {
+        "keyword": [
+          0.786014,
+          0.8,
+          0.06087
+        ],
+        "semantic": [
+          0.16958,
+          0.2,
+          0.034783
+        ],
+        "hybrid": [
+          1,
+          1,
+          0.078261
+        ]
+      },
+      "misses": {}
+    },
+    {
+      "title": "Business Development Manager",
+      "positives": 119,
+      "scores": {
+        "keyword": [
+          0.868795,
+          0.8,
+          0.067227
+        ],
+        "semantic": [
+          1,
+          1,
+          0.07563
+        ],
+        "hybrid": [
+          1,
+          1,
+          0.084034
+        ]
+      },
+      "misses": {}
+    },
+    {
+      "title": "Customer Support Representative",
+      "positives": 22,
+      "scores": {
+        "keyword": [
+          0.146068,
+          0.2,
+          0.045455
+        ],
+        "semantic": [
+          0,
+          0,
+          0
+        ],
+        "hybrid": [
+          0,
+          0,
+          0
+        ]
+      },
+      "misses": {
+        "Legal Advocate": 2,
+        "Banking Associate": 1,
+        "Chef": 1,
+        "Personal Trainer": 1
+      }
+    },
+    {
+      "title": "Chef",
+      "positives": 118,
+      "scores": {
+        "keyword": [
+          1,
+          1,
+          0.076271
+        ],
+        "semantic": [
+          1,
+          1,
+          0.084746
+        ],
+        "hybrid": [
+          1,
+          1,
+          0.084746
+        ]
+      },
+      "misses": {}
+    },
+    {
+      "title": "Construction Manager",
+      "positives": 112,
+      "scores": {
+        "keyword": [
+          0.868795,
+          0.8,
+          0.080357
+        ],
+        "semantic": [
+          1,
+          1,
+          0.089286
+        ],
+        "hybrid": [
+          1,
+          1,
+          0.089286
+        ]
+      },
+      "misses": {}
+    },
+    {
+      "title": "Business Consultant",
+      "positives": 115,
+      "scores": {
+        "keyword": [
+          0.300785,
+          0.4,
+          0.043478
+        ],
+        "semantic": [
+          0.345191,
+          0.4,
+          0.06087
+        ],
+        "hybrid": [
+          1,
+          1,
+          0.078261
+        ]
+      },
+      "misses": {}
+    },
+    {
+      "title": "Graphic Designer",
+      "positives": 107,
+      "scores": {
+        "keyword": [
+          0.786014,
+          0.8,
+          0.084112
+        ],
+        "semantic": [
+          0.853932,
+          0.8,
+          0.084112
+        ],
+        "hybrid": [
+          0.853932,
+          0.8,
+          0.084112
+        ]
+      },
+      "misses": {
+        "Art Director": 1
+      }
+    },
+    {
+      "title": "Digital Marketing Specialist",
+      "positives": 96,
+      "scores": {
+        "keyword": [
+          0.786014,
+          0.8,
+          0.083333
+        ],
+        "semantic": [
+          0.654809,
+          0.6,
+          0.0625
+        ],
+        "hybrid": [
+          1,
+          1,
+          0.104167
+        ]
+      },
+      "misses": {}
+    },
+    {
+      "title": "Mechanical Engineer",
+      "positives": 118,
+      "scores": {
+        "keyword": [
+          0.868795,
+          0.8,
+          0.059322
+        ],
+        "semantic": [
+          0.616434,
+          0.6,
+          0.042373
+        ],
+        "hybrid": [
+          0.514771,
+          0.6,
+          0.067797
+        ]
+      },
+      "misses": {
+        "Graphic Designer": 2
+      }
+    },
+    {
+      "title": "Financial Analyst",
+      "positives": 117,
+      "scores": {
+        "keyword": [
+          0.446854,
+          0.6,
+          0.042735
+        ],
+        "semantic": [
+          0.470365,
+          0.4,
+          0.034188
+        ],
+        "hybrid": [
+          0.315648,
+          0.4,
+          0.034188
+        ]
+      },
+      "misses": {
+        "Accountant": 1,
+        "Business Development Manager": 1,
+        "Legal Advocate": 1
+      }
+    },
+    {
+      "title": "Personal Trainer",
+      "positives": 117,
+      "scores": {
+        "keyword": [
+          1,
+          1,
+          0.08547
+        ],
+        "semantic": [
+          1,
+          1,
+          0.068376
+        ],
+        "hybrid": [
+          1,
+          1,
+          0.08547
+        ]
+      },
+      "misses": {}
+    },
+    {
+      "title": "Registered Nurse",
+      "positives": 115,
+      "scores": {
+        "keyword": [
+          0.485229,
+          0.4,
+          0.026087
+        ],
+        "semantic": [
+          0.277273,
+          0.4,
+          0.034783
+        ],
+        "hybrid": [
+          0.470365,
+          0.4,
+          0.043478
+        ]
+      },
+      "misses": {
+        "Legal Advocate": 2,
+        "Sales Representative": 1
+      }
+    },
+    {
+      "title": "HR Specialist",
+      "positives": 110,
+      "scores": {
+        "keyword": [
+          1,
+          1,
+          0.081818
+        ],
+        "semantic": [
+          1,
+          1,
+          0.081818
+        ],
+        "hybrid": [
+          1,
+          1,
+          0.090909
+        ]
+      },
+      "misses": {}
+    },
+    {
+      "title": "Legal Advocate",
+      "positives": 118,
+      "scores": {
+        "keyword": [
+          0,
+          0,
+          0.008475
+        ],
+        "semantic": [
+          0.300785,
+          0.4,
+          0.050847
+        ],
+        "hybrid": [
+          0,
+          0,
+          0.025424
+        ]
+      },
+      "misses": {
+        "Aircraft Maintenance Technician": 1,
+        "Business Consultant": 1,
+        "Apparel Merchandiser": 1,
+        "Automotive Technician": 1,
+        "Construction Manager": 1
+      }
+    },
+    {
+      "title": "Public Relations Specialist",
+      "positives": 111,
+      "scores": {
+        "keyword": [
+          1,
+          1,
+          0.09009
+        ],
+        "semantic": [
+          0.83042,
+          0.8,
+          0.081081
+        ],
+        "hybrid": [
+          1,
+          1,
+          0.09009
+        ]
+      },
+      "misses": {}
+    },
+    {
+      "title": "Sales Representative",
+      "positives": 116,
+      "scores": {
+        "keyword": [
+          0.16958,
+          0.2,
+          0.008621
+        ],
+        "semantic": [
+          1,
+          1,
+          0.086207
+        ],
+        "hybrid": [
+          0.50874,
+          0.4,
+          0.034483
+        ]
+      },
+      "misses": {
+        "Business Development Manager": 1,
+        "Personal Trainer": 1,
+        "Banking Associate": 1
+      }
+    },
+    {
+      "title": "Teacher",
+      "positives": 102,
+      "scores": {
+        "keyword": [
+          0.514771,
+          0.6,
+          0.068627
+        ],
+        "semantic": [
+          0.853932,
+          0.8,
+          0.078431
+        ],
+        "hybrid": [
+          1,
+          1,
+          0.088235
+        ]
+      },
+      "misses": {}
+    }
+  ]
+}

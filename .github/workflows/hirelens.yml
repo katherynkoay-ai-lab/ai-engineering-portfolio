@@ -1,0 +1,39 @@
+name: HireLens checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '27 6 * * *'
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify dataset inventory and contact risk counts
+        run: node tools/privacy.mjs
+      - name: Check scoring and metric invariants
+        run: node --test tests/*.test.mjs
+      - name: Reproduce published ranking and retrieval results
+        run: |
+          node tools/phrases.mjs
+          node projects/intelligent-resume-parser/reproduce.mjs
+          node tools/evaluate.mjs > "$RUNNER_TEMP/retrieval.json"
+          diff -q projects/intelligent-resume-parser/retrieval.json "$RUNNER_TEMP/retrieval.json"
+      - name: Measure scaling and verify stable output
+        run: node tools/scale.mjs
+  deployed:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node tools/monitor.mjs

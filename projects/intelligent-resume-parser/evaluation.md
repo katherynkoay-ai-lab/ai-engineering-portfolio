@@ -2,6 +2,8 @@
 
 [Case study](case-study.md) · [Aggregate run data](benchmark.json) · [Verification script](reproduce.mjs)
 
+[Cross-industry benchmark, browser error analysis and operational checks](validation.md)
+
 ## Skill extraction
 
 Each distinct document-skill pair counts once within a role. Precision measures how many detections matched labels. Recall measures how many labels were found. Micro F1 combines both using pooled counts.
