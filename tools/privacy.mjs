@@ -14,7 +14,7 @@ for (const file of files) {
   const path = root+file;
   assert.ok(lstatSync(path).isFile(),'Unexpected symlink');
   const raw = readFileSync(path);
-  digest.update(file+'\0').update(/\.(js|html|css|json|svg)$/.test(file)?
+  digest.update(file+'\0').update(/\.(js|html|css|json|svg|gitattributes)$/.test(file)?
     raw.toString('utf8').replaceAll('\r\n','\n'):raw).update('\0');
 }
 const fingerprint=digest.digest('hex');
@@ -32,4 +32,4 @@ for(let i=0;i<24;i++) {
 }
 console.log({total,email,url,phone,trackedSnapshot:files.length,fingerprint});
 assert.equal(total,2483);
-if(fingerprint!=='490affa57bd46c6c5462bd546dc25eb3eb57991a1334d741cbd57d941d42e8e5') throw Error('Demo inventory changed. Review privacy before publication.');
+if(fingerprint!=='a78cd0e91df5592ae1ac4f6ae2ab8241215f6a1d80992332cd55176e6a3a1058') throw Error('Demo inventory changed. Review privacy before publication.');
