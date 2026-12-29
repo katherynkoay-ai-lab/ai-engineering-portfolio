@@ -1,3 +1,5 @@
+[Current HireLens case study](case-study.md) | The experiments below describe the earlier ranking lab.
+
 # Intelligent Résumé Parser
 
 [**Open candidate ranking**](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/ranking.html) · Edit job requirements, compare the ranked table and download a CSV. Original thesis scores can be viewed by selecting a saved ranking CSV. Local PDF mode uses simplified extraction and title word overlap.

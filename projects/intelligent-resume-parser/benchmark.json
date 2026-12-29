@@ -1,0 +1,93 @@
+{
+  "python": "3.13.5",
+  "platform": "Windows",
+  "device": "cpu",
+  "threads": 4,
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+  "spacy_model": "3.8.0",
+  "versions": {
+    "torch": "2.7.1",
+    "sentence-transformers": "5.0.0",
+    "spacy": "3.8.7",
+    "PyPDF2": "3.0.1",
+    "scikit-learn": "1.7.1"
+  },
+  "load_seconds": 32.37237759999698,
+  "repeats": 3,
+  "unique_pdfs": 13,
+  "labeled": {
+    "Data Engineer": {
+      "documents": 10,
+      "skills": {
+        "tp": 47,
+        "fp": 1,
+        "fn": 15,
+        "precision": 0.9791666666666666,
+        "recall": 0.7580645161290323,
+        "f1": 0.8545454545454545
+      },
+      "degree_threshold": {
+        "labeled": 10,
+        "positive": 9,
+        "correct": 10
+      },
+      "median_seconds": {
+        "pdf": 2.3428069000001415,
+        "rank": 6.650427100001252,
+        "explain": 0.0027179999960935675,
+        "total": 9.02399670000159
+      },
+      "batch_seconds": [
+        9.02399670000159,
+        8.481176599998435,
+        9.557855300001393
+      ],
+      "documents_per_second": 1.1081564336119758,
+      "reconciled": 10,
+      "stable_order_and_scores": true
+    },
+    "Web Developer": {
+      "documents": 10,
+      "skills": {
+        "tp": 43,
+        "fp": 3,
+        "fn": 9,
+        "precision": 0.9347826086956522,
+        "recall": 0.8269230769230769,
+        "f1": 0.8775510204081632
+      },
+      "degree_threshold": {
+        "labeled": 10,
+        "positive": 9,
+        "correct": 10
+      },
+      "median_seconds": {
+        "pdf": 2.4782794999991893,
+        "rank": 4.246773799997754,
+        "explain": 0.003243899998778943,
+        "total": 6.857776099997864
+      },
+      "batch_seconds": [
+        6.857776099997864,
+        6.913574099999096,
+        6.083830900002795
+      ],
+      "documents_per_second": 1.4581986717243678,
+      "reconciled": 10,
+      "stable_order_and_scores": true
+    }
+  },
+  "synthetic_ndcg_at_3": {
+    "Data Engineer": {
+      "skills": 1.0,
+      "title": 0.9467676761267002,
+      "combined": 1.0
+    },
+    "Web Developer": {
+      "skills": 1.0,
+      "title": 1.0,
+      "combined": 1.0
+    }
+  }
+}
