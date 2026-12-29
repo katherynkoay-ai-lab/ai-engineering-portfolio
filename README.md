@@ -8,7 +8,7 @@ I build NLP applications that show the evidence behind a model’s output. This 
 
 [Case study](projects/intelligent-resume-parser/case-study.md) | [Architecture](projects/intelligent-resume-parser/architecture.md) | [Evaluation](projects/intelligent-resume-parser/evaluation.md) | [Engineering decisions](projects/intelligent-resume-parser/decisions.md)
 
-[24-industry retrieval test, failure analysis and scalability](projects/intelligent-resume-parser/validation.md) | [Privacy and reviewer protocol](projects/intelligent-resume-parser/review.md)
+[24-industry retrieval test, failure analysis and scalability](projects/intelligent-resume-parser/validation.md) | [Data protection and responsible AI](projects/intelligent-resume-parser/review.md)
 
 Why did a profile with fewer skill points rank first? Follow the score breakdown, then reproduce the reversal by changing two weights.
 

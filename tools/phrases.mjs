@@ -1,5 +1,6 @@
 // Synthetic challenge cases with expected evidence specified independently of scoring.
 import { demo, rank } from './engine.mjs';
+import { supported } from './context.mjs';
 import assert from 'node:assert/strict';
 
 const pairs=[
@@ -27,7 +28,7 @@ for(const [index,skill,alt] of pairs) {
   for(const [kind,expected,make] of cases) {
     const profile={text:make(skill,alt),level:0,languages:[]};
     const [row]=rank({profiles:[profile],similarity:[0]},[[skill],[],[]],'',[],[100,0,0,0]);
-    results.push({kind,expected,detected:row.matched.includes(skill)});
+    results.push({kind,expected,context:supported(profile.text,skill),detected:row.matched.includes(skill)});
   }
 }
 const tp=results.filter(r=>r.expected && r.detected).length;
@@ -37,3 +38,36 @@ console.log({cases:results.length,tp,fp,fn,precision:tp/(tp+fp),recall:tp/(tp+fn
 for(const [kind] of cases) console.log(kind,results.filter(r=>r.kind===kind && r.expected!==r.detected).length,'errors');
 assert.equal(results.length,50);
 assert.equal(results.filter(r=>r.kind==='literal' && r.detected).length,5);
+
+// Alias rules were informed by the original fixtures. Report the follow-up separately.
+function report(label,rows) {
+  for (const method of ['detected','context']) {
+    let tp=0,fp=0,fn=0;
+    for (const r of rows) {
+      if(r[method] && r.expected) tp++;
+      if(r[method] && !r.expected) fp++;
+      if(!r[method] && r.expected) fn++;
+    }
+    console.log(label,method,{n:rows.length,tp,fp,fn,f1:2*tp/(2*tp+fp+fn)});
+  }
+}
+report('development',results);
+const stress=[];
+for(const {groups} of demo.roles) {
+  const skill=groups[0][0];
+  for(const [expected,text] of [
+    [true,'Applied '+skill+' in my last role.'],
+    [true,'No formal training but I used '+skill+' daily.'],
+    [true,'I improved '+skill+' without outside help.'],
+    [true,'I have no certification and have used '+skill+' professionally.'],
+    [false,'I have never used '+skill+'.'],
+    [false,'Our vacancy requires '+skill+'.'],
+    [false,'Interested in '+skill+'.'],
+    [false,'My teammate handled '+skill+'.']
+  ]) {
+    const [row]=rank({profiles:[{text,level:0,languages:[]}],similarity:[0]},[[skill],[],[]],'',[],[100,0,0,0]);
+    stress.push({expected,detected:row.matched.includes(skill),context:supported(text,skill)});
+  }
+}
+report('stress',stress);
+assert.equal(stress.length,192);

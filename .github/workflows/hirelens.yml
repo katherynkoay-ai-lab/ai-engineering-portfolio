@@ -27,7 +27,9 @@ jobs:
           node tools/evaluate.mjs > "$RUNNER_TEMP/retrieval.json"
           diff -q projects/intelligent-resume-parser/retrieval.json "$RUNNER_TEMP/retrieval.json"
       - name: Measure scaling and verify stable output
-        run: node tools/scale.mjs
+        run: |
+          node tools/scale.mjs
+          node tools/concurrent.mjs
   deployed:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest

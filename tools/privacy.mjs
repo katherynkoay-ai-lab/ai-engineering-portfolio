@@ -1,4 +1,5 @@
 // A frozen inventory detects drift. It does not certify the original files as anonymous.
+import { reviewLeak } from './review-guard.mjs';
 import { restricted } from './policy.mjs';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, lstatSync } from 'node:fs';
@@ -18,7 +19,7 @@ for (const file of files) {
     raw.toString('utf8').replaceAll('\r\n','\n'):raw).update('\0');
 }
 const fingerprint=digest.digest('hex');
-const protectedFiles=tracked.filter(f=>!files.includes(f) && restricted(f));
+const protectedFiles=tracked.filter(f=>!files.includes(f) && (restricted(f)||reviewLeak(root+f)));
 if (protectedFiles.length) throw Error('Unreviewed document, export or dataset in tracked files');
 let email=0, url=0, phone=0, total=0;
 for(let i=0;i<24;i++) {
