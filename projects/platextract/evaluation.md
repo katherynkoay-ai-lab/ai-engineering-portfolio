@@ -15,6 +15,7 @@ Six photos contained two annotated plates. With multiple predictions enabled at 
 | Default Tesseract | 13/88 | 62.23% |
 | Segmented Tesseract | 45/88 | 17.03% |
 | Character CNN | 42/88 | 18.55% |
-| Combined | 53/88 | 12.31% |
+| Combined baseline | 53/88 | 12.31% |
+| Combined with edge filtering | 57/88 | 11.64% |
 
-The combined reader made 73 edits across 593 reference characters after uppercase alphanumeric normalization. These are exploratory results from provisional labels. See [validation](validation.md).
+On the same frozen detector crops, excluding narrow strokes that touch either vertical edge reduced edit distance from 73 to 69 over 593 normalized reference characters. Four additional plates matched exactly. All 53 previous exact matches were retained. A real digit at a tight crop boundary can also be lost. These are exploratory results from provisional labels. See [validation](validation.md).

@@ -13,3 +13,20 @@ p,footer{color:#52647a;margin:7px 0 17px}aside p{color:#dce4ef;font-size:14px;ma
 .plate-details{margin:12px 0;font-size:14px;color:#234773}
 .plate-details summary{cursor:pointer;font-weight:600}
 .plate-details img{margin-top:8px}
+
+.review-tag{display:inline-block;padding:4px 9px;border-radius:5px;background:#fff2d5;color:#754200;font-size:12px;font-weight:700}
+.review-tag[data-state="verified"]{background:#def7ee;color:#095945}
+.review-tag[data-state="pending"]{background:#e8effa;color:#204b80}
+.plate-focus{border-radius:4px;margin:18px 0}
+.transcription{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.reset-reading{font-size:13px;background:transparent;color:#144f90;padding:6px}
+.reset-reading:disabled{color:#66758a;cursor:default}
+.readers{padding:10px 12px;background:#f5f8fc;border-radius:8px;font-size:14px;align-items:center;grid-template-columns:auto minmax(0,1fr)}
+.readers dd{overflow-wrap:anywhere}
+.readers button{font:inherit;letter-spacing:1px;padding:5px 7px;overflow-wrap:anywhere;max-width:100%}
+.readers button[aria-pressed=true]{background:#d9f6eb;color:#105541}
+.readers button:disabled{cursor:default}
+.readers dt:last-of-type,.readers dd:last-of-type{border-top:1px solid #dae4ee;margin-top:6px;padding-top:7px}
+.benchmark>summary{font-size:16px;font-weight:600;cursor:pointer;padding:14px 0}
+.benchmark>summary:focus-visible{outline:3px solid #e3992f}
+input:not([type=checkbox]){letter-spacing:2px}

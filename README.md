@@ -30,7 +30,7 @@ Can two OCR readers agree and still be wrong? Switch between three detectors, in
 
 [Case study](projects/platextract/case-study.md) | [Architecture](projects/platextract/architecture.md) | [Evaluation](projects/platextract/evaluation.md) | [Engineering decisions](projects/platextract/decisions.md) | [Validation](projects/platextract/validation.md) | [Privacy](projects/platextract/review.md)
 
-On 89 validation photos, YOLO11n achieved 96.74% F1 when limited to one prediction per photo. The combined reader matched 53 of 88 provisional transcriptions. Detection and transcription are measured separately.
+On 89 validation photos, YOLO11n achieved 96.74% F1 when limited to one prediction per photo. The combined reader matched 57 of 88 provisional transcriptions. Detection and transcription are measured separately.
 
 The implementation and model weights remain private. Hiring managers can request a technical walkthrough through the recruiting channel.
 

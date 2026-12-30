@@ -3,7 +3,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>PlateXtract · Number Plate Recognition</title>
-<link rel="stylesheet" href="style.css?v=focus3"><script defer src="examples.js?v=photo1"></script><script defer src="app.js?v=focus3"></script></head>
+<link rel="stylesheet" href="style.css?v=review4"><script defer src="examples.js?v=review4"></script><script defer src="app.js?v=review4"></script></head>
 <body><aside><h1 class="brand">Plate<span>Xtract</span></h1>
 <h2>Choose a scene</h2><div id="scenes"></div>
 <h2>Compare detectors</h2><div id="models"></div>
@@ -14,18 +14,18 @@
 <svg viewBox="0 0 800 450" role="img" aria-label="Proton Saga photograph with fictional plate and predicted bounding box"><image id="photo" width="800" height="450"/><rect id="comparison" fill="none" stroke="#ffb633" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" stroke-width="2"/><rect id="box" fill="none" stroke="#66ffb1" vector-effect="non-scaling-stroke" stroke-width="2"/></svg>
 <div id="steps" class="row"><button>Detection</button><button>Grayscale</button><button>Canny edges</button></div>
 <p id="hint" role="status"></p></section>
-<section><h2>YOLO11n reading</h2><p id="confidence"></p>
+<section><div class="row"><h2>Plate review</h2><span id="status" class="review-tag"></span></div><p id="confidence"></p>
 <svg id="focus" class="plate-focus" role="img" aria-label="Enlarged number plate"><image id="crop" width="800" height="450"/></svg>
 <details class="plate-details"><summary>Segmented characters</summary><img id="strip" alt="Segmented plate characters"></details>
-<dl><dt>Tesseract</dt><dd id="tes"></dd><dt>Character CNN</dt><dd id="cnn"></dd><dt>Selected</dt><dd id="selected"></dd></dl>
-<label for="review">Your transcription</label><input id="review" maxlength="16" autocomplete="off" spellcheck="false">
+<dl class="readers"><dt>Tesseract</dt><dd><button id="tes"></button></dd><dt>Character CNN</dt><dd><button id="cnn"></button></dd><dt>Model selection</dt><dd id="selected"></dd></dl>
+<div class="transcription"><label for="review">Your transcription</label><button class="reset-reading" id="reset">Reset</button></div><input id="review" maxlength="16" autocomplete="off" spellcheck="false">
 <div class="row"><button id="check">Check answer</button><button id="save">Export JSON</button></div>
 <p id="feedback" aria-live="polite"></p></section></div>
-<section><h2>How the detectors performed</h2><p>89 Malaysian validation images · 95 annotated plates · one prediction per photo · IoU ≥ 0.50</p>
+<details class="benchmark"><summary>Detection and OCR benchmarks</summary><section><p>89 Malaysian validation images · 95 annotated plates · one prediction per photo · IoU ≥ 0.50</p>
 <table><thead><tr><th>Detector</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>
 <tr><th>OpenCV</th><td>29.69%</td><td>20.00%</td><td>23.90%</td></tr>
 <tr><th>HOG + SVM</th><td>71.91%</td><td>67.37%</td><td>69.57%</td></tr>
 <tr><th>YOLO11n</th><td>100%</td><td>93.68%</td><td>96.74%</td></tr></tbody></table>
-<p>Allowing multiple YOLO boxes found all 95 targets and added 10 false positives. Reading the text was harder. The combined reader matched 53 of 88 provisional transcriptions (60.23%). Seven uncertain labels were excluded. The combination rule was developed on these examples.</p></section>
+<p>Allowing multiple YOLO boxes found all 95 targets and added 10 false positives. Reading the text was harder. The combined reader matched 57 of 88 provisional transcriptions (64.77%), up from 53 after filtering narrow strokes at the crop boundary. Seven uncertain labels were excluded. These development results use the same examples that informed the changes.</p></section></details>
 <footer>Three views of <a href="https://commons.wikimedia.org/wiki/File%3AProton_Saga_%28saloon%29_%28first_generation%3B_first_facelift%29_%28rear%29%2C_Serdang.jpg">one Proton Saga photograph</a> by Two hundred percent. The photo and its adaptations (fictional plates, resizing, cropping, blur and diagnostic views) are licensed under <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>. The demo replays saved predictions. The benchmark uses a separate validation dataset.</footer>
 </main></body></html>
