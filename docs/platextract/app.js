@@ -18,13 +18,17 @@ function render(){
  el('scene').textContent=s.name
  el('model').textContent=stage===2?'OpenCV':stage===1?'Preprocessing':det.model
  el('photo').setAttribute('href',stage===0?s.id+'.jpg':'data:image/jpeg;base64,'+(stage===1?s.grayscale:s.edges))
- const box=el('box')
- box.setAttribute('visibility',!stage&&det.box?'visible':'hidden')
- if(det.box){
-  const [x,y,r,b]=det.box
-  for(const [k,v] of Object.entries({x,y,width:r-x,height:b-y}))box.setAttribute(k,v)
+ const [left,top,right,bottom]=p.box
+ el('focus').setAttribute('viewBox',[left,top,right-left,bottom-top].join(' '))
+ el('crop').setAttribute('href',s.id+'.jpg')
+ for(const [id,coords] of [['box',p.box],['comparison',model===2?null:det.box]]){
+  const rect=el(id)
+  rect.setAttribute('visibility',stage===0&&coords?'visible':'hidden')
+  if(!coords)continue
+  const [x,y,r,b]=coords
+  for(const [k,v] of Object.entries({x,y,width:r-x,height:b-y}))rect.setAttribute(k,v)
  }
- el('hint').textContent=stage===2?'Canny edges feed the classical contour detector only.':stage===1?'Grayscale preserves contrast for edges and character extraction.':det.box?'Green marks the selected detector’s prediction. Check whether it includes every character.':'This detector missed the plate.'
+ el('hint').textContent=stage===2?'Canny edges feed the classical contour detector only.':stage===1?'Grayscale preserves contrast for character extraction.':model===2?'The green rectangle shows the plate used for OCR.':det.box?'Green shows the YOLO11n plate. Dashed amber shows the '+det.model+' prediction.':det.model+' found no box. Green shows the YOLO11n plate.'
  el('confidence').textContent=(p.detection_confidence*100).toFixed(1)+'% detection confidence · not OCR accuracy'
  el('strip').src='data:image/jpeg;base64,'+s.segments[0]
  for(const [id,value] of [['tes',p.tesseract],['cnn',p.cnn],['selected',p.text]])el(id).textContent=value||'No text'

@@ -7,3 +7,9 @@ p,footer{color:#52647a;margin:7px 0 17px}aside p{color:#dce4ef;font-size:14px;ma
 @media(max-width:720px){.workspace{display:block}section{padding:14px}table{font-size:13px}button{padding:9px}aside button{font-size:12px}}
 
 @media(min-width:721px) and (max-width:1020px){aside{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}aside .brand,aside p{grid-column:1/-1}aside h2:nth-of-type(2){grid-area:2/2}aside p{margin:6px 0;font-size:13px}aside br{display:none}aside a{font-size:13px}aside button{margin:0 4px 0 0;padding:8px;font-size:13px}}
+
+.plate-focus{display:block;border-radius:0;outline:2px solid #14785e;outline-offset:2px;overflow:hidden;background:#101820;margin:16px 0}
+.plate-focus image{image-rendering:auto}
+.plate-details{margin:12px 0;font-size:14px;color:#234773}
+.plate-details summary{cursor:pointer;font-weight:600}
+.plate-details img{margin-top:8px}
