@@ -1,6 +1,6 @@
 # Data protection and responsible review
 
-The public demo contains three computer-generated vehicle illustrations with invented strings. No real vehicle photos, training annotations, private weights or inference endpoints are included. The static page does not accept uploads. Answer checking and JSON export happen in the browser.
+The demo uses [one Proton Saga photo](https://commons.wikimedia.org/wiki/File%3AProton_Saga_%28saloon%29_%28first_generation%3B_first_facelift%29_%28rear%29%2C_Serdang.jpg) by Two hundred percent. The photograph and its adaptations are available under [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/). Changes include resizing, fictional plate text over the obscured original, cropping, blur and diagnostic views. The three examples illustrate behavior on edited images and do not count as independent benchmark samples. Training annotations, private weights and inference endpoints are excluded. The static page does not accept uploads. Answer checking and JSON export happen in the browser.
 
 The private workflow processes photos locally. Exports may include personal information. Reviewers should restrict access, verify every transcription and remove exports when no longer needed. Detection confidence is not a measure of OCR correctness.
 

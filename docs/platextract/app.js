@@ -38,11 +38,11 @@ el('review').oninput=e=>{drafts[sample]=e.target.value=e.target.value.toUpperCas
 el('check').onclick=()=>{
  const s=examples[sample]
  el('feedback').textContent=(drafts[sample]===s.expected?'Correct. ':'Try again. ')+
- 'The reference is '+s.expected+'. '+['Both readers matched.','The CNN recovered the tilted text.','Both readers lost two digits during segmentation.'][sample]
+ 'The reference is '+s.expected+'. '+['Tesseract matched. The CNN added a trailing I.','Tesseract matched. The CNN added a trailing I.','Both readers missed the digits 508.'][sample]
 }
 el('save').onclick=()=>{
  const s=examples[sample],a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([JSON.stringify({synthetic:true,scene:s.name,detectors:s.candidates,ocr:s.plates[0],reviewed_text:drafts[sample],expected:s.expected},null,2)],{type:'application/json'}))
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({source:'Proton Saga photo by Two hundred percent, CC BY-SA 2.5',photo_url:'https://commons.wikimedia.org/wiki/File%3AProton_Saga_%28saloon%29_%28first_generation%3B_first_facelift%29_%28rear%29%2C_Serdang.jpg',fictional_plate:true,scene:s.name,detectors:s.candidates,ocr:s.plates[0],reviewed_text:drafts[sample],expected:s.expected},null,2)],{type:'application/json'}))
  a.download='platextract-'+s.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 render()

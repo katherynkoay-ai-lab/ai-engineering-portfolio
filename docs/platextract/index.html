@@ -3,7 +3,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>PlateXtract · Number Plate Recognition</title>
-<link rel="stylesheet" href="style.css"><script defer src="examples.js"></script><script defer src="app.js"></script></head>
+<link rel="stylesheet" href="style.css"><script defer src="examples.js?v=photo1"></script><script defer src="app.js?v=photo1"></script></head>
 <body><aside><div class="brand">Plate<span>Xtract</span></div><small>COMPUTER VISION &nbsp; / &nbsp; 02</small>
 <h2>Choose a scene</h2><div id="scenes"></div>
 <h2>Compare detectors</h2><div id="models"></div>
@@ -13,7 +13,7 @@
 <h1>Can two readers agree and still be wrong?</h1>
 <p>Try the blurred scene. Inspect the predicted box, compare the characters and correct the reading.</p>
 <div class="workspace"><section><div class="row"><h2 id="scene"></h2><strong id="model"></strong></div>
-<svg viewBox="0 0 800 450" role="img" aria-label="Synthetic vehicle with predicted bounding box"><image id="photo" width="800" height="450"/><rect id="box" fill="none" stroke="#66ffb1" stroke-width="5"/></svg>
+<svg viewBox="0 0 800 450" role="img" aria-label="Proton Saga photograph with fictional plate and predicted bounding box"><image id="photo" width="800" height="450"/><rect id="box" fill="none" stroke="#66ffb1" stroke-width="5"/></svg>
 <div id="steps" class="row"><button>Detection</button><button>Grayscale</button><button>Canny edges</button></div>
 <p id="hint" role="status"></p></section>
 <section><h2>YOLO11n reading</h2><p id="confidence"></p>
@@ -28,5 +28,5 @@
 <tr><th>HOG + SVM</th><td>71.91%</td><td>67.37%</td><td>69.57%</td></tr>
 <tr><th>YOLO11n</th><td>100%</td><td>93.68%</td><td>96.74%</td></tr></tbody></table>
 <p>Allowing multiple YOLO boxes found all 95 targets and added 10 false positives. Reading the text was harder. The combined reader matched 53 of 88 provisional transcriptions (60.23%). Seven uncertain labels were excluded. The combination rule was developed on these examples.</p></section>
-<footer>These three illustrations use fictional plate strings and precomputed outputs from the private pipeline. Switching views and checking text run locally. No vehicle photos, model weights or live inference service are needed. The benchmark above uses a separate validation dataset, not the illustrations.</footer>
+<footer>Three views of <a href="https://commons.wikimedia.org/wiki/File%3AProton_Saga_%28saloon%29_%28first_generation%3B_first_facelift%29_%28rear%29%2C_Serdang.jpg">one Proton Saga photograph</a> by Two hundred percent. The photo and its adaptations (fictional plates, resizing, cropping, blur and diagnostic views) are licensed under <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>. The demo replays saved predictions. The benchmark uses a separate validation dataset.</footer>
 </main></body></html>

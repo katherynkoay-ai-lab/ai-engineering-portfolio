@@ -14,4 +14,4 @@ flowchart TD
   G --> H[Review and export]
 ```
 
-The public browser demo loads synthetic images and saved predictions. The detector selector changes the overlay. Recognition always uses the YOLO crop. The Canny view illustrates the classical detector only.
+The public browser demo loads adapted photographs with fictional plates and saved predictions. The detector selector changes the overlay. Recognition always uses the YOLO crop. The Canny view illustrates the classical detector only.
