@@ -3,15 +3,13 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>PlateXtract · Number Plate Recognition</title>
-<link rel="stylesheet" href="style.css"><script defer src="examples.js?v=photo1"></script><script defer src="app.js?v=photo1"></script></head>
-<body><aside><div class="brand">Plate<span>Xtract</span></div><small>COMPUTER VISION &nbsp; / &nbsp; 02</small>
+<link rel="stylesheet" href="style.css?v=app2"><script defer src="examples.js?v=photo1"></script><script defer src="app.js?v=photo1"></script></head>
+<body><aside><h1 class="brand">Plate<span>Xtract</span></h1>
 <h2>Choose a scene</h2><div id="scenes"></div>
 <h2>Compare detectors</h2><div id="models"></div>
 <p>Switch detectors to compare their highest-ranked boxes. The OCR panel always uses the YOLO11n crop.</p>
 <a href="https://github.com/katherynkoay-ai-lab/ai-engineering-portfolio/blob/main/projects/platextract/case-study.md">Read the case study &#8599;</a><br><a href="../hirelens/">Explore HireLens ↗</a></aside>
-<main><small>KATHERYN KOAY &nbsp; / &nbsp; AI ENGINEERING PORTFOLIO</small>
-<h1>Can two readers agree and still be wrong?</h1>
-<p>Try the blurred scene. Inspect the predicted box, compare the characters and correct the reading.</p>
+<main>
 <div class="workspace"><section><div class="row"><h2 id="scene"></h2><strong id="model"></strong></div>
 <svg viewBox="0 0 800 450" role="img" aria-label="Proton Saga photograph with fictional plate and predicted bounding box"><image id="photo" width="800" height="450"/><rect id="box" fill="none" stroke="#66ffb1" stroke-width="5"/></svg>
 <div id="steps" class="row"><button>Detection</button><button>Grayscale</button><button>Canny edges</button></div>
