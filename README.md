@@ -1,6 +1,6 @@
 # Katheryn Koay · AI Engineering Portfolio
 
-I build NLP applications that show the evidence behind a model’s output. This portfolio brings together interactive examples, design decisions and evaluation results.
+I build NLP and computer vision applications that show the evidence behind a model’s output. This portfolio brings together interactive examples, design decisions and evaluation results.
 
 ## HireLens - Intelligent Resume Parser (NLP)
 
@@ -21,6 +21,18 @@ The PDFs are unchanged, including documents flagged during screening. They may c
 The demo runs entirely in your browser. Preset titles use precomputed MiniLM scores. Custom titles run the pinned all-MiniLM-L6-v2 ONNX model locally against embeddings of the selected group. First use downloads approximately 100 MB from Hugging Face and jsDelivr. Browser preprocessing uses English stop words and a small lemma lookup, so scores may differ from contextual spaCy preprocessing. A failed model download leaves preset titles available. Skills, weights, batch normalization, comparisons and CSV exports run locally. No personal documents or uploads are needed. Scores are relative text matches and do not predict job performance.
 
 Run `node --test tests/hirelens.test.mjs` to check the document mappings, original PDF digests, ranking order and model vector dimensions.
+
+## PlateXtract — Number Plate Recognition (Computer Vision)
+
+**[Launch the interactive PlateXtract demo](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/platextract/)**
+
+Can two OCR readers agree and still be wrong? Switch between three detectors, inspect the character segmentation and check the blurred plate yourself. The browser replays real model outputs on three synthetic scenes. It accepts no uploads.
+
+[Case study](projects/platextract/case-study.md) | [Architecture](projects/platextract/architecture.md) | [Evaluation](projects/platextract/evaluation.md) | [Engineering decisions](projects/platextract/decisions.md) | [Validation](projects/platextract/validation.md) | [Privacy](projects/platextract/review.md)
+
+On 89 validation photos, YOLO11n achieved 96.74% F1 when limited to one prediction per photo. The combined reader matched 53 of 88 provisional transcriptions. Detection and transcription are measured separately.
+
+The implementation and model weights remain private. Hiring managers can request a technical walkthrough through the recruiting channel.
 
 ## Earlier ranking experiments
 

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PlateXtract · Number Plate Recognition</title>
+<link rel="stylesheet" href="style.css"><script defer src="examples.js"></script><script defer src="app.js"></script></head>
+<body><aside><div class="brand">Plate<span>Xtract</span></div><small>COMPUTER VISION &nbsp; / &nbsp; 02</small>
+<h2>Choose a scene</h2><div id="scenes"></div>
+<h2>Compare detectors</h2><div id="models"></div>
+<p>Switch detectors to compare their highest-ranked boxes. The OCR panel always uses the YOLO11n crop.</p>
+<a href="https://github.com/katherynkoay-ai-lab/ai-engineering-portfolio/blob/main/projects/platextract/case-study.md">Read the case study &#8599;</a><br><a href="../hirelens/">Explore HireLens ↗</a></aside>
+<main><small>KATHERYN KOAY &nbsp; / &nbsp; AI ENGINEERING PORTFOLIO</small>
+<h1>Can two readers agree and still be wrong?</h1>
+<p>Try the blurred scene. Inspect the predicted box, compare the characters and correct the reading.</p>
+<div class="workspace"><section><div class="row"><h2 id="scene"></h2><strong id="model"></strong></div>
+<svg viewBox="0 0 800 450" role="img" aria-label="Synthetic vehicle with predicted bounding box"><image id="photo" width="800" height="450"/><rect id="box" fill="none" stroke="#66ffb1" stroke-width="5"/></svg>
+<div id="steps" class="row"><button>Detection</button><button>Grayscale</button><button>Canny edges</button></div>
+<p id="hint" role="status"></p></section>
+<section><h2>YOLO11n reading</h2><p id="confidence"></p>
+<img id="strip" alt="Segmented plate characters">
+<dl><dt>Tesseract</dt><dd id="tes"></dd><dt>Character CNN</dt><dd id="cnn"></dd><dt>Selected</dt><dd id="selected"></dd></dl>
+<label for="review">Your transcription</label><input id="review" maxlength="16" autocomplete="off" spellcheck="false">
+<div class="row"><button id="check">Check answer</button><button id="save">Export JSON</button></div>
+<p id="feedback" aria-live="polite"></p></section></div>
+<section><h2>How the detectors performed</h2><p>89 Malaysian validation images · 95 annotated plates · one prediction per photo · IoU ≥ 0.50</p>
+<table><thead><tr><th>Detector</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>
+<tr><th>OpenCV</th><td>29.69%</td><td>20.00%</td><td>23.90%</td></tr>
+<tr><th>HOG + SVM</th><td>71.91%</td><td>67.37%</td><td>69.57%</td></tr>
+<tr><th>YOLO11n</th><td>100%</td><td>93.68%</td><td>96.74%</td></tr></tbody></table>
+<p>Allowing multiple YOLO boxes found all 95 targets and added 10 false positives. Reading the text was harder. The combined reader matched 53 of 88 provisional transcriptions (60.23%). Seven uncertain labels were excluded. The combination rule was developed on these examples.</p></section>
+<footer>These three illustrations use fictional plate strings and precomputed outputs from the private pipeline. Switching views and checking text run locally. No vehicle photos, model weights or live inference service are needed. The benchmark above uses a separate validation dataset, not the illustrations.</footer>
+</main></body></html>

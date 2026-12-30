@@ -1,0 +1,9 @@
+# Validation and failure analysis
+
+Source: sw w (2026), [Malaysian Car Plate Dataset v1](https://doi.org/10.17632/9795rjwxnd.1), listed CC BY 4.0. I converted polygons to bounding boxes and retained only the plate class. Three training collages were excluded, leaving 411 training photos with 447 plates. The supplied validation split contains 89 images with 95 plates.
+
+Pixel hashes and a perceptual similarity screen found no matching photos across splits. Vehicle identities were not available to guarantee independence. No negative scenes or independent test set were provided. The best checkpoint was selected on validation performance.
+
+The dataset lacks transcripts. An AI assistant provisionally transcribed 88 crops before OCR scoring and excluded seven uncertain examples. The reader selection heuristic was developed after examining errors on the same set. Extra detector predictions do not enter the OCR denominator. Independent human annotations and a separate test set are needed before claiming generalization.
+
+In the synthetic blurred scene both readers output CV81 instead of CV5081. Although the model located the plate, the shared segmentation step left too few characters. In the development set, three of 29 unflagged readings were incorrect.
