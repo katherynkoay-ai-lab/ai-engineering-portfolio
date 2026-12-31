@@ -26,7 +26,7 @@ Run `node --test tests/hirelens.test.mjs` to check the document mappings, origin
 
 **[Launch the interactive PlateXtract demo](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/platextract/)**
 
-Can two OCR readers agree and still be wrong? Switch between three detectors, inspect the character segmentation and check the blurred plate yourself. The browser replays real model outputs on three views of one licensed Proton Saga photograph with fictional plate text. It accepts no uploads.
+Compare the W and N readings on the wide shot, then try the close-up and blurred SUV. The demo replays saved predictions on three different Malaysian vehicles with their original plates. It accepts no uploads.
 
 [Case study](projects/platextract/case-study.md) | [Architecture](projects/platextract/architecture.md) | [Evaluation](projects/platextract/evaluation.md) | [Engineering decisions](projects/platextract/decisions.md) | [Validation](projects/platextract/validation.md) | [Privacy](projects/platextract/review.md)
 

@@ -42,11 +42,13 @@ function render(){
  }
  el('hint').textContent=stage===2?'Canny edges feed the classical contour detector only.':stage===1?'Grayscale preserves contrast for character extraction.':model===2?'The green rectangle shows the plate used for OCR.':det.box?'Green shows the YOLO11n plate. Dashed amber shows the '+det.model+' prediction.':det.model+' found no box. Green shows the YOLO11n plate.'
  el('confidence').textContent='YOLO11n · '+(p.detection_confidence*100).toFixed(1)+'% detection confidence'
- el('strip').src='data:image/jpeg;base64,'+s.segments[0]
+ el('strip').hidden=!s.segments[0]
+ el('empty').hidden=!!s.segments[0]
+ if(s.segments[0]) el('strip').src='data:image/jpeg;base64,'+s.segments[0]
  for(const [id,value] of [['tes',p.tesseract],['cnn',p.cnn],['selected',p.text]])el(id).textContent=value||'No text'
  el('review').value=drafts[sample]
  syncReview()
- el('feedback').textContent=checked[sample]?'Correct.':p.cnn!==p.tesseract?'Readers disagree. Select a reading or type a correction.':'Both readers agree. Check for missing characters.'
+ el('feedback').textContent=checked[sample]?'Correct.':!p.text?'Enter the characters from the photo.':p.cnn!==p.tesseract?'Readers disagree. Select a reading or type a correction.':'Both readers agree. Check for missing characters.'
 }
 buttons('scenes',examples.map(s=>s.name),i=>{sample=i;stage=0})
 buttons('models',examples[0].candidates.map(d=>d.model),i=>{model=i;stage=0})
@@ -66,11 +68,11 @@ el('check').onclick=()=>{
  checked[sample]=drafts[sample]===s.expected
  syncReview()
  el('feedback').textContent=(checked[sample]?'Correct. ':'Try again. ')+
- 'The reference is '+s.expected+'. '+(s.plates[0].text===s.expected?'The selected reading matched.':'The selected reading missed characters.')
+ 'The reference is '+s.expected+'. '+(s.plates[0].text===s.expected?'The selected reading matched.':'The selected reading did not match.')
 }
 el('save').onclick=()=>{
  const s=examples[sample],a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([JSON.stringify({source:'Proton Saga photo by Two hundred percent, CC BY-SA 2.5',photo_url:'https://commons.wikimedia.org/wiki/File%3AProton_Saga_%28saloon%29_%28first_generation%3B_first_facelift%29_%28rear%29%2C_Serdang.jpg',fictional_plate:true,scene:s.name,detectors:s.candidates,ocr:s.plates[0],reviewed_text:drafts[sample],verified:checked[sample],expected:s.expected},null,2)],{type:'application/json'}))
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({source:s.source,photo_url:s.photo_url,license:s.license,modifications:s.modifications,fictional_plate:false,scene:s.name,detectors:s.candidates,ocr:s.plates[0],reviewed_text:drafts[sample],verified:checked[sample],expected:s.expected},null,2)],{type:'application/json'}))
  a.download='platextract-'+s.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 render()
