@@ -14,4 +14,4 @@ flowchart TD
   G --> H[Review and export]
 ```
 
-The public browser demo loads three vehicle photographs with their original plates and saved predictions. The detector selector changes the overlay. Recognition always uses the YOLO crop. The Canny view illustrates the classical detector only.
+The app and public demo share the review interface. Each scene loads once on demand and retains corrections in memory until reload. The private app runs local inference and accepts uploads. The demo loads one static prediction file per scene and accepts no uploads. The detector selector changes the overlay. Recognition always uses the YOLO crop. The Canny view illustrates the classical detector only.

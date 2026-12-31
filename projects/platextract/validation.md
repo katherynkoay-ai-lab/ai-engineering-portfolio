@@ -6,4 +6,6 @@ Pixel hashes and a perceptual similarity screen found no matching photos across 
 
 The dataset lacks transcripts. An AI assistant provisionally transcribed 88 crops before OCR scoring and excluded seven uncertain examples. The reader selection heuristic was developed after examining errors on the same set. Extra detector predictions do not enter the OCR denominator. Independent human annotations and a separate test set are needed before claiming generalization.
 
-On the blurred SUV, YOLO located the plate but segmentation produced no glyphs. Neither reader returned text. On the wide shot, Tesseract read W correctly while the CNN predicted N. In the development set, the original reader left three errors among 29 unflagged readings. After edge filtering, one of 32 unflagged readings was still incorrect. Agreement alone cannot verify a plate.
+The three international scenes illustrate errors outside the benchmark. In Malaysia the selected reading substitutes N for W. In the UK the CNN correctly identifies a zero where Tesseract reads O. In Australia both readers miss V on the softened plate. These examples cannot establish international accuracy.
+
+In the development set, the original reader left three errors among 29 unflagged readings. After edge filtering, one of 32 unflagged readings was still incorrect. Agreement alone cannot verify a plate.

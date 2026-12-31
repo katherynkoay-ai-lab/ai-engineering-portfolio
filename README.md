@@ -26,7 +26,7 @@ Run `node --test tests/hirelens.test.mjs` to check the document mappings, origin
 
 **[Launch the interactive PlateXtract demo](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/platextract/)**
 
-Compare the W and N readings on the wide shot, then try the close-up and blurred SUV. The demo replays saved predictions on three different Malaysian vehicles with their original plates. It accepts no uploads.
+Compare W and N on a Malaysian taxi, distinguish zero from O on a London cab, and check a blurred Australian plate. Each photograph retains its original plate. The public demo replays saved results and accepts no uploads.
 
 [Case study](projects/platextract/case-study.md) | [Architecture](projects/platextract/architecture.md) | [Evaluation](projects/platextract/evaluation.md) | [Engineering decisions](projects/platextract/decisions.md) | [Validation](projects/platextract/validation.md) | [Privacy](projects/platextract/review.md)
 
