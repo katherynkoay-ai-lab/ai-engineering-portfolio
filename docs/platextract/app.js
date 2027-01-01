@@ -415,11 +415,7 @@ function App() {
   })), /*#__PURE__*/React.createElement(Comparison, {
     r: r,
     src: src
-  }), /*#__PURE__*/React.createElement("footer", null, replay ? /*#__PURE__*/React.createElement("span", null, "Saved predictions \xB7 ", /*#__PURE__*/React.createElement("a", {
-    href: "https://github.com/katherynkoay-ai-lab/ai-engineering-portfolio/blob/main/projects/platextract/case-study.md"
-  }, "Case study"), " \xB7 ", /*#__PURE__*/React.createElement("a", {
-    href: "../hirelens/"
-  }, "HireLens")) : /*#__PURE__*/React.createElement("span", null, "Local inference \xB7 ", /*#__PURE__*/React.createElement("a", {
+  }), /*#__PURE__*/React.createElement("footer", null, !replay && /*#__PURE__*/React.createElement("span", null, "Local inference \xB7 ", /*#__PURE__*/React.createElement("a", {
     href: "/classic"
   }, "Classic review")), /*#__PURE__*/React.createElement("p", null, "Sample reviews stay in this tab until reload. Export to keep them."), /*#__PURE__*/React.createElement("p", null, "Original plates. Photos cropped and resized, with simulated blur in Australia. Photo and diagnostic credits ", scenes.map(s => /*#__PURE__*/React.createElement("span", {
     key: s.id
