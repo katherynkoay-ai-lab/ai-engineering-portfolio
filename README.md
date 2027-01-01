@@ -1,40 +1,63 @@
 # Katheryn Koay · AI Engineering Portfolio
 
-I build NLP and computer vision applications that show the evidence behind a model’s output. This portfolio brings together interactive examples, design decisions and evaluation results.
+I build AI applications that let reviewers check a model’s output against the original document or image. Each project includes an interactive demo, engineering decisions and evaluation results.
 
-## HireLens - Intelligent Resume Parser (NLP)
+| Project | Domain | Explore |
+| --- | --- | --- |
+| [HireLens](https://github.com/katherynkoay-ai-lab/ai-engineering-portfolio/tree/main/projects/intelligent-resume-parser) | Natural language processing | [Demo](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/hirelens/) · [Case study](https://github.com/katherynkoay-ai-lab/ai-engineering-portfolio/blob/main/projects/intelligent-resume-parser/case-study.md) · [Evaluation](https://github.com/katherynkoay-ai-lab/ai-engineering-portfolio/blob/main/projects/intelligent-resume-parser/evaluation.md) |
+| [PlateXtract](https://github.com/katherynkoay-ai-lab/ai-engineering-portfolio/tree/main/projects/platextract) | Computer vision and OCR | [Demo](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/platextract/) · [Case study](https://github.com/katherynkoay-ai-lab/ai-engineering-portfolio/blob/main/projects/platextract/case-study.md) · [Evaluation](https://github.com/katherynkoay-ai-lab/ai-engineering-portfolio/blob/main/projects/platextract/evaluation.md) |
 
-HireLens aims to reduce time spent screening résumés, help recruiters compare candidates against the same job requirements and make shortlisting decisions easier to explain.
+## HireLens — Intelligent Resume Parser
 
-**[Launch the interactive HireLens demo](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/hirelens/)**
+**Natural language processing · Skill extraction · Semantic ranking**
 
-[Case study](projects/intelligent-resume-parser/case-study.md) | [Architecture](projects/intelligent-resume-parser/architecture.md) | [Evaluation](projects/intelligent-resume-parser/evaluation.md) | [Engineering decisions](projects/intelligent-resume-parser/decisions.md)
+HireLens extracts skills from English résumés and compares job titles with MiniLM. Inspect each scoring factor to see why a profile ranks first.
 
-[24-industry retrieval test, failure analysis and scalability](projects/intelligent-resume-parser/validation.md) | [Data protection and responsible AI](projects/intelligent-resume-parser/review.md)
+**[Try HireLens](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/hirelens/)** · [Case study](projects/intelligent-resume-parser/case-study.md) · [Architecture](projects/intelligent-resume-parser/architecture.md) · [Evaluation](projects/intelligent-resume-parser/evaluation.md) · [Engineering decisions](projects/intelligent-resume-parser/decisions.md) · [Validation](projects/intelligent-resume-parser/validation.md) · [Data and privacy](projects/intelligent-resume-parser/review.md)
 
-Why did a profile with fewer skill points rank first? Follow the score breakdown, then reproduce the reversal by changing two weights.
+**Try it** — Rank the Data Engineer batch. In **Advanced settings**, increase the skills weight from 40% to 50% and reduce title similarity from 30% to 20%. Rank again and compare the top two profiles.
+
+The demo ranks 2,483 readable résumés from 2,484 original Kaggle PDFs across 24 industries. The PDFs may contain personal information. Scores measure text matches within a batch and cannot predict job performance.
+
+## PlateXtract — Number Plate Recognition
+
+**Computer vision · Object detection · OCR**
+
+PlateXtract locates number plates in vehicle photos and compares OCR readings. Inspect the crop to see how a correct detection can still lead to a transcription error.
+
+**[Try PlateXtract](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/platextract/)** · [Case study](projects/platextract/case-study.md) · [Architecture](projects/platextract/architecture.md) · [Evaluation](projects/platextract/evaluation.md) · [Engineering decisions](projects/platextract/decisions.md) · [Validation](projects/platextract/validation.md) · [Data and privacy](projects/platextract/review.md)
+
+**Try it** — Select **Blurred view** and compare the predicted text with the plate crop. Enter your reading and select **Check answer**.
+
+The demo replays saved predictions on licensed vehicle photos from Malaysia, the UK and Australia. The Australian image has simulated blur. The private app runs live inference on uploads.
+
+On 89 Malaysian validation photos, YOLO11n matched 89 of 95 plates when limited to one prediction per photo. Allowing multiple detections recovered six more plates and introduced ten false positives. The edge-filtered OCR reader matched 57 of 88 provisional transcriptions. These are development results.
+
+## Technical review
+
+The application source and model weights remain private. Hiring teams can request a walkthrough from [Katheryn Koay](https://github.com/KatherynKoay) through the recruiting channel. Please keep résumés and personal details out of public issues.
+
+## Dataset notice
 
 Explore 2,484 original PDFs in 24 industries from [Snehaan Bhawal’s Kaggle Resume Dataset, version 1](https://www.kaggle.com/datasets/snehaanbhawal/resume-dataset/versions/1). Choose **Rank candidates**, select a profile to review its score and download its original PDF. **Explore Kaggle résumés** also lists the one Business Development PDF without readable text. The ranker skips that document.
 
 The PDFs are unchanged, including documents flagged during screening. They may contain personal information or external links. Profile labels replace filenames and do not anonymise the documents. The source lists CC0 and credits LiveCareer. Use this demonstration for technical evaluation only.
 
+[PlateXtract photo credits and licenses](projects/platextract/review.md)
+
+<details>
+<summary>HireLens browser requirements and automated checks</summary>
+
 The demo runs entirely in your browser. Preset titles use precomputed MiniLM scores. Custom titles run the pinned all-MiniLM-L6-v2 ONNX model locally against embeddings of the selected group. First use downloads approximately 100 MB from Hugging Face and jsDelivr. Browser preprocessing uses English stop words and a small lemma lookup, so scores may differ from contextual spaCy preprocessing. A failed model download leaves preset titles available. Skills, weights, batch normalization, comparisons and CSV exports run locally. No personal documents or uploads are needed. Scores are relative text matches and do not predict job performance.
 
 Run `node --test tests/hirelens.test.mjs` to check the document mappings, original PDF digests, ranking order and model vector dimensions.
 
-## PlateXtract — Number Plate Recognition (Computer Vision)
-
-**[Launch the interactive PlateXtract demo](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/platextract/)**
-
-Compare W and N on a Malaysian taxi, distinguish zero from O on a London cab, and check a blurred Australian plate. Each photograph retains its original plate. The public demo replays saved results and accepts no uploads.
-
-[Case study](projects/platextract/case-study.md) | [Architecture](projects/platextract/architecture.md) | [Evaluation](projects/platextract/evaluation.md) | [Engineering decisions](projects/platextract/decisions.md) | [Validation](projects/platextract/validation.md) | [Privacy](projects/platextract/review.md)
-
-On 89 validation photos, YOLO11n achieved 96.74% F1 when limited to one prediction per photo. The combined reader matched 57 of 88 provisional transcriptions. Detection and transcription are measured separately.
-
-The implementation and model weights remain private. Hiring managers can request a technical walkthrough through the recruiting channel.
+</details>
 
 ## Earlier ranking experiments
+
+<details>
+<summary>Original HireLens ranking lab, thesis results and walkthrough</summary>
 
 **[View 120 Kaggle ranking results](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/ranking.html?source=kaggle)** · Inspect the saved Data Engineer scores from my thesis. The public table uses replacement labels and numeric results only. The [dataset by Snehaan Bhawal](https://www.kaggle.com/datasets/snehaanbhawal/resume-dataset) contains 2,484 PDF examples across 24 categories. One additional local document was excluded from the public view.
 
@@ -52,4 +75,4 @@ I developed this project from my MSc Artificial Intelligence thesis. The full im
 
 The scoring lab recombines precomputed outputs. The candidate ranking form uses simplified browser rules and title word overlap for local PDFs and custom titles. The private application uses spaCy and MiniLM for the original thesis scoring pipeline. The public repository excludes the Python implementation, private annotations and model weights.
 
-**Technical review** · Hiring managers can request a private code walkthrough or read access directly from [Katheryn Koay](https://github.com/KatherynKoay) through the recruiting channel. Please keep résumés and personal details out of public issues.
+</details>
