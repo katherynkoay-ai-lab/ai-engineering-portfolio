@@ -1,4 +1,6 @@
-# HireLens - Intelligent Resume Parser (NLP)
+# HireLens — Intelligent Resume Parser
+
+[Project guide](README.md) · [Interactive demo](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/hirelens/) · [Portfolio](../../README.md)
 
 ## Why did this profile rank first?
 
