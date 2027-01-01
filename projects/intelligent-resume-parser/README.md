@@ -1,6 +1,25 @@
-[Current HireLens case study](case-study.md) | The experiments below describe the earlier ranking lab.
+# HireLens — Intelligent Resume Parser
 
-# Intelligent Résumé Parser
+**Natural language processing · Skill extraction · Semantic ranking**
+
+HireLens extracts skills from English résumés and compares job titles with MiniLM. Inspect each scoring factor to see why a profile ranks first.
+
+**[Try HireLens](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/hirelens/)** · [Portfolio](../../README.md)
+
+**Try it** — Rank the Data Engineer batch. In **Advanced settings**, increase the skills weight from 40% to 50% and reduce title similarity from 30% to 20%. Rank again and compare the top two profiles.
+
+## Engineering guide
+
+[Case study](case-study.md) · [Architecture](architecture.md) · [Evaluation](evaluation.md) · [Engineering decisions](decisions.md) · [Validation](validation.md) · [Data and privacy](review.md)
+
+The demo ranks 2,483 readable résumés from 2,484 original Kaggle PDFs across 24 industries. The PDFs may contain personal information. Scores measure text matches within a batch and cannot predict job performance.
+
+The [validation report](validation.md) covers retrieval across 24 industries, failure analysis and scaling. See the [dataset notice](../../README.md#dataset-notice).
+
+## Earlier ranking experiments
+
+<details>
+<summary>Original ranking lab and thesis experiments</summary>
 
 [**Open candidate ranking**](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/ranking.html) · Edit job requirements, compare the ranked table and download a CSV. Original thesis scores can be viewed by selecting a saved ranking CSV. Local PDF mode uses simplified extraction and title word overlap.
 
@@ -63,3 +82,5 @@ The interactive set of 15 profiles is separate from both evaluations. A stronger
 ## Private technical review
 
 The public demo includes fictional profiles and a numeric results table with replacement labels. It excludes source résumés and filenames. The full pipeline is available for technical review by arrangement with [Katheryn Koay](https://github.com/KatherynKoay).
+
+</details>
