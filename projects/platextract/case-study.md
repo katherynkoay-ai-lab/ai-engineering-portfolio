@@ -1,4 +1,8 @@
-# PlateXtract | From coursework to a review workflow
+# PlateXtract — Number Plate Recognition
+
+[Project guide](README.md) · [Interactive demo](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/platextract/) · [Portfolio](../../README.md)
+
+## From coursework to a review workflow
 
 My MSc prototype found the target in eight close-up vehicle photos. On a broader Malaysian validation set, the same contour rule matched just 19 of 95 plates. The first question was whether the detector could distinguish a plate from another rectangle on the vehicle.
 
