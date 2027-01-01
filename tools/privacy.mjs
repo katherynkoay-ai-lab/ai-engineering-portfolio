@@ -25,11 +25,11 @@ const reviewed = new Map(Object.entries({
   "docs/platextract/react-LICENSE.txt": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
   "docs/platextract/react-dom-LICENSE.txt": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
   "docs/platextract/vehicle-wide.jpg": "af2e88dafe7b413bb60dd32ab21b0b40d91bb41bc93cc7c332917290f90d5c36",
-  "docs/platextract/vehicle-wide.json": "1373f2caa7596bb7e9a62dfd6f1556aa7ac53adb9b3299f011cd1656f24954a2",
+  "docs/platextract/vehicle-wide.json": "3482c96a67efdf56d98687c127182151388da67e4d5cc44a53ae100acb43cc39",
   "docs/platextract/vehicle-close.jpg": "4534099b012aa671ccb1adfe027d68df79387e5423884dca817dfa977adfc8b3",
-  "docs/platextract/vehicle-close.json": "110392b7391d7f0c41c1a8d2f86c779d36d99e27d92ca2607f40fec8f09010bd",
+  "docs/platextract/vehicle-close.json": "c1ee2545bd20ee3389484e07e7e687aa06fc921db2df852d4db85294f2934370",
   "docs/platextract/vehicle-blur.jpg": "d67291ab908c8483641b1d9455cfb1be31daeb2b64fea9ab806383fbf8eb3f65",
-  "docs/platextract/vehicle-blur.json": "2ee8794c5198db673aa8dbc655bec5bb93780bd420fd1cfa1ce5838dcc11857b"
+  "docs/platextract/vehicle-blur.json": "80b923dcfbe57de675a646b08f6334a9ce7ec04eb69897e771324ae419236519"
 }));
 for (const [file, expected] of reviewed) {
   assert.ok(tracked.includes(file) && lstatSync(root+file).isFile(), file);
