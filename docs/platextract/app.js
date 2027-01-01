@@ -1,6 +1,6 @@
 const replay=true, scenes=[{"id":"vehicle-wide","name":"Wide view","expected":"HWE1214","source":"Proton Persona by EurovisionNim","photo_url":"https://commons.wikimedia.org/wiki/File%3A2010-2013_Proton_Persona_%28CM%29_1.6_sedan%2C_Teksi_%282014-01-03%29.jpg","license":"https://creativecommons.org/licenses/by-sa/3.0/","modifications":"Crop, resize, diagnostic views","country":"Malaysia"},{"id":"vehicle-close","name":"Close-up","expected":"LT07FAF","source":"Heathrow TX4 by Unisouth","photo_url":"https://commons.wikimedia.org/wiki/File%3AA_TX4_Taxi_at_Heathrow_Airport_Terminal_5.jpg","license":"https://creativecommons.org/licenses/by-sa/3.0/","modifications":"Crop, resize, diagnostic views","country":"United Kingdom"},{"id":"vehicle-blur","name":"Blurred view","expected":"CD50VS","source":"NSW Ford Falcon by Jeremy","photo_url":"https://commons.wikimedia.org/wiki/File%3A2015_Ford_Falcon_%28FG_X%29_sedan%2C_NSW_Police_Force_%2818179928673%29.jpg","license":"https://creativecommons.org/licenses/by/2.0/","modifications":"Crop, resize, diagnostic views, simulated blur","country":"Australia"}];
 async function loadReport(index){
- const response=await fetch('./'+scenes[index].id+'.json?v=world1')
+ const response=await fetch('./'+scenes[index].id+'.json?v=compare2')
  if(!response.ok)throw Error('Saved result unavailable. Select the scene to retry.')
  return response.json()
 }
@@ -17,8 +17,8 @@ function exportText(r, kind) {
     ...report
   } = r;
   if (kind === 'json') return JSON.stringify(report, null, 2);
-  const keys = ['text', 'reviewed_text', 'verified', 'tesseract', 'cnn', 'review', 'detection_confidence', 'box'];
-  return [keys.join(','), ...report.plates.map(p => keys.map(k => '"' + String(p[k]).replaceAll('"', '""') + '"').join(','))].join('\r\n');
+  const keys = ['text', 'reviewed_text', 'verified', 'tesseract', 'cnn', 'review', 'detection_confidence', 'box', 'paddle', 'hybrid'];
+  return [keys.join(','), ...report.plates.map(p => keys.map(k => '"' + String(p[k] ?? "").replaceAll('"', '""') + '"').join(','))].join('\r\n');
 }
 function download(r, kind) {
   const a = document.createElement('a');
@@ -90,6 +90,12 @@ function Pipeline({
 }
 // The build embeds the licensed photo manifest for both clients.
 
+function highlight(value, other) {
+  if (value.length !== other.length) return value;
+  return Array.from(value, (c, i) => c === other[i] ? c : /*#__PURE__*/React.createElement("mark", {
+    key: i
+  }, c));
+}
 function Review({
   r,
   src,
@@ -100,6 +106,8 @@ function Review({
   if (!r.plates.length) return /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("h2", null, "0 plates detected"), /*#__PURE__*/React.createElement("p", null, "Try another photo with a clearer plate."));
   return /*#__PURE__*/React.createElement("div", null, r.plates.map((p, i) => {
     const strip = r.diagnostics.segments[i];
+    const disagree = p.cnn !== p.tesseract || p.paddle != null && p.paddle !== p.text || p.hybrid != null && p.hybrid !== p.text;
+    const needsReview = p.review || disagree || p.detection_confidence < .5;
     const [left, top, right, bottom] = p.box;
     function revise(value) {
       setAnswer('');
@@ -115,8 +123,27 @@ function Review({
       className: "row"
     }, /*#__PURE__*/React.createElement("h2", null, "Plate review", r.plates.length > 1 ? ' ' + (i + 1) : ''), /*#__PURE__*/React.createElement("span", {
       className: "review-tag",
-      "data-state": p.verified ? 'verified' : p.review ? 'review' : 'pending'
-    }, p.verified ? 'Verified' : p.review ? 'Check reading' : 'Unverified')), /*#__PURE__*/React.createElement("p", null, "YOLO11n \xB7 ", (p.detection_confidence * 100).toFixed(1), "% detection confidence"), /*#__PURE__*/React.createElement("svg", {
+      "data-state": p.verified ? 'verified' : needsReview ? 'review' : 'pending'
+    }, p.verified ? 'Verified' : needsReview ? 'Check reading' : 'Unverified')), /*#__PURE__*/React.createElement("div", {
+      className: "row"
+    }, /*#__PURE__*/React.createElement("small", null, "YOLO11n \xB7 ", (p.detection_confidence * 100).toFixed(1), "% detection confidence"), /*#__PURE__*/React.createElement("button", {
+      className: "zoom",
+      "aria-haspopup": "dialog",
+      onClick: () => document.getElementById('zoom-' + i).showModal()
+    }, "Zoom crop")), /*#__PURE__*/React.createElement("dialog", {
+      id: 'zoom-' + i,
+      "aria-label": "Plate close-up"
+    }, /*#__PURE__*/React.createElement("form", {
+      method: "dialog"
+    }, /*#__PURE__*/React.createElement("button", null, "Close")), /*#__PURE__*/React.createElement("svg", {
+      viewBox: [left, top, right - left, bottom - top].join(' '),
+      role: "img",
+      "aria-label": "Full size plate crop"
+    }, /*#__PURE__*/React.createElement("image", {
+      href: src,
+      width: r.width,
+      height: r.height
+    }))), /*#__PURE__*/React.createElement("svg", {
       className: "plate-focus",
       role: "img",
       "aria-label": "Enlarged number plate",
@@ -139,7 +166,18 @@ function Review({
       "aria-label": 'Use ' + name + ' reading ' + value,
       "aria-pressed": !!value && p.reviewed_text === value,
       onClick: () => revise(value)
-    }, value || 'No text')))), /*#__PURE__*/React.createElement("dt", null, "Model selection"), /*#__PURE__*/React.createElement("dd", null, p.text || 'No text')), /*#__PURE__*/React.createElement("div", {
+    }, value ? highlight(value, name === 'Tesseract' ? p.cnn : p.tesseract) : 'No text')))), /*#__PURE__*/React.createElement("dt", null, "Model selection"), /*#__PURE__*/React.createElement("dd", null, p.text || 'No text')), p.hybrid != null ? /*#__PURE__*/React.createElement("details", {
+      className: "compare-ocr"
+    }, /*#__PURE__*/React.createElement("summary", null, "Compare enhanced OCR"), /*#__PURE__*/React.createElement("dl", {
+      className: "readers"
+    }, [['PaddleOCR', p.paddle || ''], ['Hybrid', p.hybrid]].map(([name, value]) => /*#__PURE__*/React.createElement(React.Fragment, {
+      key: name
+    }, /*#__PURE__*/React.createElement("dt", null, name), /*#__PURE__*/React.createElement("dd", null, /*#__PURE__*/React.createElement("button", {
+      disabled: !value,
+      "aria-label": 'Use ' + name + ' reading ' + value,
+      "aria-pressed": !!value && p.reviewed_text === value,
+      onClick: () => revise(value)
+    }, value ? highlight(value, p.text) : 'No text'))))), /*#__PURE__*/React.createElement("small", null, "Experimental. Highlights show differences from the model selection for equal-length readings. Select a suggestion to edit it.")) : r.comparison && /*#__PURE__*/React.createElement("p", null, "Enhanced OCR unavailable. Standard readings are still available."), /*#__PURE__*/React.createElement("div", {
       className: "transcription"
     }, /*#__PURE__*/React.createElement("label", {
       htmlFor: 'text-' + i
@@ -178,11 +216,11 @@ function Review({
       onClick: () => download(r, 'json')
     }, "Export JSON")), /*#__PURE__*/React.createElement("p", {
       "aria-live": "polite"
-    }, answer || (p.verified ? 'Checked against photo.' : !p.text ? 'Enter the characters from the photo.' : p.cnn !== p.tesseract ? 'Readers disagree. Select a reading or type a correction.' : 'Both readers agree. Check for missing characters.')));
+    }, answer || (p.verified ? 'Checked against photo.' : !p.text ? 'Enter the characters from the photo.' : p.detection_confidence < .5 ? 'Weak detection. Check that the box contains a plate.' : disagree ? 'Readers disagree. Select a reading or type a correction.' : 'Readers agree. Check for missing characters.')));
   }));
 }
 function asset(index) {
-  return (replay ? './' : '/assets/') + scenes[index].id + '.jpg?v=world1';
+  return (replay ? './' : '/assets/') + scenes[index].id + '.jpg?v=compare2';
 }
 function App() {
   const [r, setReport] = useState(null),
@@ -193,6 +231,7 @@ function App() {
   const [busy, setBusy] = useState(false),
     [error, setError] = useState(''),
     file = useRef(null);
+  const [extra, setExtra] = useState(false);
   const cache = useRef(new Map());
   const current = scenes[scene];
   const dirty = !!r?.plates.some(p => p.verified || p.text !== p.reviewed_text);
@@ -231,7 +270,8 @@ function App() {
     try {
       const url = upload ? URL.createObjectURL(upload) : asset(index);
       setSrc(url);
-      const data = await loadReport(index, url, upload);
+      const data = await loadReport(index, url, upload, !upload || extra);
+      data.comparison = !upload || extra;
       if (!upload) data.sample = scenes[index];
       data.plates = data.plates.map(p => ({
         ...p,
@@ -278,7 +318,14 @@ function App() {
     }
   }, "Clear")), !!r?.plates.length && /*#__PURE__*/React.createElement("button", {
     onClick: () => download(r, 'csv')
-  }, "Export CSV")), /*#__PURE__*/React.createElement("input", {
+  }, "Export CSV")), !replay && /*#__PURE__*/React.createElement("label", {
+    className: "extra"
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "checkbox",
+    checked: extra,
+    disabled: busy,
+    onChange: e => setExtra(e.target.checked)
+  }), " Compare OCR on next upload"), /*#__PURE__*/React.createElement("input", {
     hidden: true,
     ref: file,
     type: "file",

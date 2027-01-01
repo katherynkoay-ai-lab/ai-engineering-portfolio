@@ -46,3 +46,14 @@ summary{cursor:pointer;font-weight:600;margin-bottom:12px}
 .benchmark>summary{font-size:16px;font-weight:600;cursor:pointer;padding:14px 0}
 .benchmark>summary:focus-visible{outline:3px solid #e3992f}
 input:not([type=checkbox]){letter-spacing:2px}
+.compare-ocr{margin:12px 0;padding:10px 12px;border:1px solid #c6d9e7;border-radius:9px}
+.compare-ocr summary{cursor:pointer;color:#155974;font-weight:600}
+.compare-ocr small{display:block;line-height:1.5;color:#455a70}
+.readers mark{color:#732e04;background:#ffe4a3;border-radius:3px;font-weight:700}
+.extra{display:flex;align-items:center;gap:7px;margin-top:15px;font-size:14px;color:#e3eff8}
+.extra input{width:auto;margin:0}
+.zoom{padding:5px 9px;font-size:13px}
+.workspace dialog{border:0;border-radius:14px;width:min(94vw,980px);padding:18px}
+.workspace dialog::backdrop{background:#091827cc}
+.workspace dialog form{text-align:right}
+.workspace dialog svg{width:100%;display:block;margin:12px auto 0;max-height:72vh}
