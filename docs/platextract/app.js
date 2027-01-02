@@ -118,6 +118,7 @@ function Review({
       });
     }
     return /*#__PURE__*/React.createElement("section", {
+      className: "review",
       key: i
     }, /*#__PURE__*/React.createElement("div", {
       className: "row"
@@ -126,11 +127,13 @@ function Review({
       "data-state": p.verified ? 'verified' : needsReview ? 'review' : 'pending'
     }, p.verified ? 'Verified' : p.deferred ? 'Check box' : needsReview ? 'Check reading' : 'Unverified')), /*#__PURE__*/React.createElement("div", {
       className: "row"
-    }, /*#__PURE__*/React.createElement("small", null, "YOLO11n \xB7 ", (p.detection_confidence * 100).toFixed(1), "% detection confidence"), /*#__PURE__*/React.createElement("button", {
+    }, /*#__PURE__*/React.createElement("small", null, "Plate detection ", (p.detection_confidence * 100).toFixed(1), "% \xB7 YOLO11n"), /*#__PURE__*/React.createElement("button", {
       className: "zoom",
       "aria-haspopup": "dialog",
       onClick: () => document.getElementById('zoom-' + i).showModal()
-    }, "Zoom crop")), /*#__PURE__*/React.createElement("dialog", {
+    }, "Zoom crop")), /*#__PURE__*/React.createElement("small", {
+      className: "hint"
+    }, "This score measures how confidently the detector located a plate."), /*#__PURE__*/React.createElement("dialog", {
       id: 'zoom-' + i,
       "aria-label": "Plate close-up"
     }, /*#__PURE__*/React.createElement("form", {
@@ -152,32 +155,11 @@ function Review({
       href: src,
       width: r.width,
       height: r.height
-    })), /*#__PURE__*/React.createElement("details", {
-      className: "plate-details"
-    }, /*#__PURE__*/React.createElement("summary", null, "Segmented characters"), strip ? /*#__PURE__*/React.createElement("img", {
-      src: jpg(strip),
-      alt: "Segmented plate characters"
-    }) : /*#__PURE__*/React.createElement("p", null, "No characters separated")), /*#__PURE__*/React.createElement("dl", {
-      className: "readers"
-    }, [['Tesseract', p.tesseract || ''], ['Character CNN', p.cnn]].map(([name, value]) => /*#__PURE__*/React.createElement(React.Fragment, {
-      key: name
-    }, /*#__PURE__*/React.createElement("dt", null, name), /*#__PURE__*/React.createElement("dd", null, /*#__PURE__*/React.createElement("button", {
-      disabled: !value,
-      "aria-label": 'Use ' + name + ' reading ' + value,
-      "aria-pressed": !!value && p.reviewed_text === value,
-      onClick: () => revise(value)
-    }, value ? highlight(value, name === 'Tesseract' ? p.cnn : p.tesseract || '') : 'No text')))), /*#__PURE__*/React.createElement("dt", null, "Model selection"), /*#__PURE__*/React.createElement("dd", null, p.text || 'No text')), p.hybrid != null ? /*#__PURE__*/React.createElement("details", {
-      className: "compare-ocr"
-    }, /*#__PURE__*/React.createElement("summary", null, "Compare enhanced OCR"), /*#__PURE__*/React.createElement("dl", {
-      className: "readers"
-    }, [['PaddleOCR', p.paddle || ''], ['Hybrid', p.hybrid]].map(([name, value]) => /*#__PURE__*/React.createElement(React.Fragment, {
-      key: name
-    }, /*#__PURE__*/React.createElement("dt", null, name), /*#__PURE__*/React.createElement("dd", null, /*#__PURE__*/React.createElement("button", {
-      disabled: !value,
-      "aria-label": 'Use ' + name + ' reading ' + value,
-      "aria-pressed": !!value && p.reviewed_text === value,
-      onClick: () => revise(value)
-    }, value ? highlight(value, p.text) : 'No text'))))), /*#__PURE__*/React.createElement("small", null, "Experimental. Highlights show differences from the model selection for equal-length readings. Select a suggestion to edit it.")) : r.comparison && /*#__PURE__*/React.createElement("p", null, "Enhanced OCR unavailable. Standard readings are still available."), /*#__PURE__*/React.createElement("div", {
+    })), /*#__PURE__*/React.createElement("div", {
+      className: "selection"
+    }, /*#__PURE__*/React.createElement("span", null, "Model reading"), /*#__PURE__*/React.createElement("b", null, p.text || 'No text')), /*#__PURE__*/React.createElement("p", {
+      "aria-live": "polite"
+    }, answer || (p.verified ? 'Checked against photo.' : p.deferred ? 'Possible false detection. Check the box before entering a registration.' : !p.text ? 'Enter the characters from the photo.' : p.detection_confidence < .5 ? 'Weak detection. Check that the box contains a plate.' : disagree ? 'Readers disagree. Check the text against the photo.' : 'Readers agree. Check for missing characters.')), /*#__PURE__*/React.createElement("div", {
       className: "transcription"
     }, /*#__PURE__*/React.createElement("label", {
       htmlFor: 'text-' + i
@@ -212,11 +194,34 @@ function Review({
         ...p,
         verified: e.target.checked
       })
-    }), "Checked against photo"), i === 0 && /*#__PURE__*/React.createElement("button", {
-      onClick: () => download(r, 'json')
-    }, "Export JSON")), /*#__PURE__*/React.createElement("p", {
-      "aria-live": "polite"
-    }, answer || (p.verified ? 'Checked against photo.' : p.deferred ? 'Possible false detection. Check the box before entering a registration.' : !p.text ? 'Enter the characters from the photo.' : p.detection_confidence < .5 ? 'Weak detection. Check that the box contains a plate.' : disagree ? 'Readers disagree. Select a reading or type a correction.' : 'Readers agree. Check for missing characters.')));
+    }), "Checked against photo")), /*#__PURE__*/React.createElement("details", {
+      className: "ocr"
+    }, /*#__PURE__*/React.createElement("summary", null, "Compare OCR readings"), /*#__PURE__*/React.createElement("small", null, "Select a reading to edit it. Highlights show differences in equal-length readings."), /*#__PURE__*/React.createElement("dl", {
+      className: "readers"
+    }, [['Tesseract', p.tesseract || ''], ['Character CNN', p.cnn]].map(([name, value]) => /*#__PURE__*/React.createElement(React.Fragment, {
+      key: name
+    }, /*#__PURE__*/React.createElement("dt", null, name), /*#__PURE__*/React.createElement("dd", null, /*#__PURE__*/React.createElement("button", {
+      disabled: !value,
+      "aria-label": 'Use ' + name + ' reading ' + value,
+      "aria-pressed": !!value && p.reviewed_text === value,
+      onClick: () => revise(value)
+    }, value ? highlight(value, name === 'Tesseract' ? p.cnn : p.tesseract || '') : 'No text')))))), p.hybrid != null ? /*#__PURE__*/React.createElement("details", {
+      className: "compare-ocr"
+    }, /*#__PURE__*/React.createElement("summary", null, "Compare enhanced OCR"), /*#__PURE__*/React.createElement("dl", {
+      className: "readers"
+    }, [['PaddleOCR', p.paddle || ''], ['Hybrid', p.hybrid]].map(([name, value]) => /*#__PURE__*/React.createElement(React.Fragment, {
+      key: name
+    }, /*#__PURE__*/React.createElement("dt", null, name), /*#__PURE__*/React.createElement("dd", null, /*#__PURE__*/React.createElement("button", {
+      disabled: !value,
+      "aria-label": 'Use ' + name + ' reading ' + value,
+      "aria-pressed": !!value && p.reviewed_text === value,
+      onClick: () => revise(value)
+    }, value ? highlight(value, p.text) : 'No text'))))), /*#__PURE__*/React.createElement("small", null, "Experimental. Highlights show differences from the model selection for equal-length readings. Select a suggestion to edit it.")) : r.comparison && /*#__PURE__*/React.createElement("p", null, "Enhanced OCR unavailable. Standard readings are still available."), /*#__PURE__*/React.createElement("details", {
+      className: "plate-details"
+    }, /*#__PURE__*/React.createElement("summary", null, "Segmented characters"), strip ? /*#__PURE__*/React.createElement("img", {
+      src: jpg(strip),
+      alt: "Segmented plate characters"
+    }) : /*#__PURE__*/React.createElement("p", null, "No characters separated")));
   }));
 }
 function asset(index) {
@@ -232,6 +237,22 @@ function App() {
     [error, setError] = useState(''),
     file = useRef(null);
   const [extra, setExtra] = useState(true);
+  const [expanded, setExpanded] = useState(false);
+  const menu = useRef(null);
+  React.useEffect(() => {
+    function dismiss(event) {
+      if (menu.current?.open && !menu.current.contains(event.target)) menu.current.open = false;
+    }
+    document.addEventListener('pointerdown', dismiss);
+    return () => document.removeEventListener('pointerdown', dismiss);
+  }, []);
+  function save(format) {
+    if (r) download(r, format);
+    if (menu.current) {
+      menu.current.open = false;
+      menu.current.querySelector('summary')?.focus();
+    }
+  }
   const cache = useRef(new Map());
   const current = scenes[scene];
   const dirty = !!r?.plates.some(p => p.verified || p.text !== p.reviewed_text);
@@ -245,6 +266,7 @@ function App() {
     if (src.startsWith('blob:')) URL.revokeObjectURL(src);
   }, [src]);
   function clear() {
+    setExpanded(false);
     setScene(-1);
     setSrc('');
     setReport(null);
@@ -291,21 +313,9 @@ function App() {
   const stages = ['Detection', 'Grayscale', 'Canny edges'];
   return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("aside", null, /*#__PURE__*/React.createElement("h1", {
     className: "brand"
-  }, "Plate", /*#__PURE__*/React.createElement("span", null, "Xtract")), /*#__PURE__*/React.createElement("h2", null, "Choose a scene"), /*#__PURE__*/React.createElement("div", null, scenes.map((s, i) => /*#__PURE__*/React.createElement("button", {
-    key: s.id,
-    disabled: busy,
-    "aria-pressed": scene === i,
-    onClick: () => recognize(i)
-  }, s.name))), /*#__PURE__*/React.createElement("h2", null, "Compare detectors"), /*#__PURE__*/React.createElement("div", null, detectors.map((name, i) => /*#__PURE__*/React.createElement("button", {
-    key: name,
-    "aria-pressed": model === i,
-    onClick: () => {
-      setModel(i);
-      setStage(0);
-    }
-  }, name))), /*#__PURE__*/React.createElement("p", null, "Switch detectors to compare their predicted boxes. The OCR panel always uses YOLO11n crops."), /*#__PURE__*/React.createElement("div", {
+  }, "Plate", /*#__PURE__*/React.createElement("span", null, "Xtract")), !replay && /*#__PURE__*/React.createElement("div", {
     className: "actions"
-  }, !replay && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("button", {
     disabled: busy,
     onClick: choose
   }, "Choose image"), src && /*#__PURE__*/React.createElement("button", {
@@ -316,16 +326,39 @@ function App() {
         clear();
       }
     }
-  }, "Clear")), !!r?.plates.length && /*#__PURE__*/React.createElement("button", {
-    onClick: () => download(r, 'csv')
-  }, "Export CSV")), !replay && /*#__PURE__*/React.createElement("label", {
+  }, "Clear")), !replay && /*#__PURE__*/React.createElement("label", {
     className: "extra"
   }, /*#__PURE__*/React.createElement("input", {
     type: "checkbox",
     checked: extra,
     disabled: busy,
     onChange: e => setExtra(e.target.checked)
-  }), " Use enhanced OCR on upload"), /*#__PURE__*/React.createElement("input", {
+  }), " Use enhanced OCR on upload"), /*#__PURE__*/React.createElement("nav", {
+    "aria-label": "Sample photos"
+  }, /*#__PURE__*/React.createElement("h2", null, "Choose a scene"), /*#__PURE__*/React.createElement("div", {
+    className: "scenes"
+  }, scenes.map((s, i) => /*#__PURE__*/React.createElement("div", {
+    className: "scene",
+    key: s.id
+  }, /*#__PURE__*/React.createElement("img", {
+    src: asset(i),
+    alt: ""
+  }), /*#__PURE__*/React.createElement("button", {
+    "aria-label": s.name,
+    title: s.country,
+    disabled: busy,
+    "aria-pressed": scene === i,
+    onClick: () => recognize(i)
+  }, s.name), /*#__PURE__*/React.createElement("small", null, s.country))))), /*#__PURE__*/React.createElement("nav", {
+    "aria-label": "Detector comparison"
+  }, /*#__PURE__*/React.createElement("h2", null, "Compare detectors"), /*#__PURE__*/React.createElement("div", null, detectors.map((name, i) => /*#__PURE__*/React.createElement("button", {
+    key: name,
+    "aria-pressed": model === i,
+    onClick: () => {
+      setModel(i);
+      setStage(0);
+    }
+  }, name))), /*#__PURE__*/React.createElement("p", null, "Compare boxes on the same photo. OCR always uses the YOLO11n crop.")), /*#__PURE__*/React.createElement("input", {
     hidden: true,
     ref: file,
     type: "file",
@@ -341,13 +374,44 @@ function App() {
       const f = e.dataTransfer.files[0];
       if (f && !replay) void recognize(-1, f);
     }
-  }, error && /*#__PURE__*/React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("header", null, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", null, "Number Plate Recognition"), /*#__PURE__*/React.createElement("small", null, replay ? 'Interactive demo · Precomputed results' : 'Local inference · Images stay on this device')), !!r?.plates.length && /*#__PURE__*/React.createElement("details", {
+    className: "export",
+    ref: menu,
+    onBlur: e => {
+      if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false;
+    },
+    onKeyDown: e => {
+      if (e.key === 'Escape') {
+        e.currentTarget.open = false;
+        e.currentTarget.querySelector('summary')?.focus();
+      }
+    }
+  }, /*#__PURE__*/React.createElement("summary", null, "Export"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("button", {
+    onClick: () => save('csv')
+  }, "Export CSV"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => save('json')
+  }, "Export JSON")))), error && /*#__PURE__*/React.createElement("p", {
     role: "alert"
   }, error), /*#__PURE__*/React.createElement("div", {
-    className: "workspace"
-  }, /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("div", {
+    className: expanded ? 'workspace expanded' : 'workspace'
+  }, /*#__PURE__*/React.createElement("section", {
+    className: "viewer"
+  }, /*#__PURE__*/React.createElement("div", {
     className: "row"
-  }, /*#__PURE__*/React.createElement("h2", null, current ? current.name + ' · ' + current.country : 'Your photo'), /*#__PURE__*/React.createElement("strong", null, stage === 2 ? 'OpenCV' : stage === 1 ? 'Preprocessing' : detectors[model])), r ? /*#__PURE__*/React.createElement("svg", {
+  }, /*#__PURE__*/React.createElement("h2", null, current ? current.name + ' · ' + current.country : 'Your photo'), /*#__PURE__*/React.createElement("button", {
+    className: "zoom",
+    "aria-pressed": expanded,
+    onClick: () => setExpanded(!expanded)
+  }, expanded ? 'Restore view' : 'Expand photo')), /*#__PURE__*/React.createElement("div", {
+    className: "tools"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "stages"
+  }, stages.map((name, i) => /*#__PURE__*/React.createElement("button", {
+    key: name,
+    disabled: !r,
+    "aria-pressed": stage === i,
+    onClick: () => setStage(i)
+  }, name))), /*#__PURE__*/React.createElement("strong", null, stage === 2 ? 'OpenCV' : stage === 1 ? 'Preprocessing' : detectors[model])), r ? /*#__PURE__*/React.createElement("svg", {
     viewBox: '0 0 ' + r.width + ' ' + r.height,
     role: "img",
     "aria-label": "Vehicle and plate detection"
@@ -391,14 +455,7 @@ function App() {
     className: "drop",
     disabled: busy,
     onClick: choose
-  }, "Drop a vehicle photo here"), /*#__PURE__*/React.createElement("div", {
-    className: "row"
-  }, stages.map((name, i) => /*#__PURE__*/React.createElement("button", {
-    key: name,
-    disabled: !r,
-    "aria-pressed": stage === i,
-    onClick: () => setStage(i)
-  }, name))), /*#__PURE__*/React.createElement("p", {
+  }, "Drop a vehicle photo here"), /*#__PURE__*/React.createElement("p", {
     role: "status"
   }, busy ? 'Running detection and OCR…' : !r ? 'JPEG or PNG up to 10 MiB' : stage === 2 ? 'Canny edges feed the classical contour detector only.' : stage === 1 ? 'Grayscale preserves contrast for character extraction.' : !boxes.length ? comparison ? 'Dashed amber shows the comparison only. No YOLO11n plate detected.' : 'No plate detected.' : model === 2 ? 'The green rectangle shows the plate used for OCR.' : comparison ? 'Green shows the YOLO11n plate. Dashed amber shows the ' + det?.model + ' prediction.' : det?.model + ' found no box. Green shows the YOLO11n plate.')), r ? /*#__PURE__*/React.createElement(Review, {
     key: scene,
@@ -417,12 +474,12 @@ function App() {
     src: src
   }), /*#__PURE__*/React.createElement("footer", null, !replay && /*#__PURE__*/React.createElement("span", null, "Local inference \xB7 ", /*#__PURE__*/React.createElement("a", {
     href: "/classic"
-  }, "Classic review")), /*#__PURE__*/React.createElement("p", null, "Sample reviews stay in this tab until reload. Export to keep them."), /*#__PURE__*/React.createElement("p", null, "Original plates. Photos cropped and resized, with simulated blur in Australia. Photo and diagnostic credits ", scenes.map(s => /*#__PURE__*/React.createElement("span", {
+  }, "Classic review")), /*#__PURE__*/React.createElement("p", null, "Sample reviews stay in this tab until reload. Export to keep them."), /*#__PURE__*/React.createElement("details", null, /*#__PURE__*/React.createElement("summary", null, "Image credits and licences"), /*#__PURE__*/React.createElement("p", null, "Original plates. Photos cropped and resized, with simulated blur in Australia. Photo and diagnostic credits ", scenes.map(s => /*#__PURE__*/React.createElement("span", {
     key: s.id
   }, " \xB7 ", /*#__PURE__*/React.createElement("a", {
     href: s.photo_url
   }, s.source), " (", /*#__PURE__*/React.createElement("a", {
     href: s.license
-  }, s.license.includes('by-sa') ? 'CC BY-SA' : 'CC BY', " ", s.license.slice(-4, -1)), ")"))))));
+  }, s.license.includes('by-sa') ? 'CC BY-SA' : 'CC BY', " ", s.license.slice(-4, -1)), ")")))))));
 }
 if (typeof document !== 'undefined') window.ReactDOM.createRoot(document.getElementById('root')).render( /*#__PURE__*/React.createElement(App, null));
