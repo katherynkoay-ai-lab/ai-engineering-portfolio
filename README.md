@@ -23,15 +23,15 @@ The demo ranks 2,483 readable résumés from 2,484 original Kaggle PDFs across 2
 
 **Computer vision · Object detection · OCR**
 
-PlateXtract locates number plates in vehicle photos and compares OCR readings. Inspect the crop to see how a correct detection can still lead to a transcription error.
+PlateXtract uses YOLO11n to locate number plates and compares text from Tesseract, a PyTorch character classifier and PaddleOCR. Reviewers can inspect the crop, correct uncertain characters and export their work as CSV or JSON.
 
 **[Try PlateXtract](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/platextract/)** · [Case study](projects/platextract/case-study.md) · [Architecture](projects/platextract/architecture.md) · [Evaluation](projects/platextract/evaluation.md) · [Engineering decisions](projects/platextract/decisions.md) · [Validation](projects/platextract/validation.md) · [Data and privacy](projects/platextract/review.md)
 
-**Try it** — Select **Blurred view** and compare the predicted text with the plate crop. Enter your reading and select **Check answer**.
+**Try it** — Select **Blurred view**, then **Zoom crop**. Open **Compare OCR readings** to inspect the disagreement. Edit **Your transcription** and select **Check answer**.
 
 The demo replays saved predictions on licensed vehicle photos from Malaysia, the UK and Australia. The Australian image has simulated blur. The private app runs live inference on uploads.
 
-On 89 Malaysian validation photos, YOLO11n matched 89 of 95 plates when limited to one prediction per photo. Allowing multiple detections recovered six more plates and introduced ten false positives. The edge-filtered OCR reader matched 57 of 88 provisional transcriptions. These are development results.
+On 89 Malaysian validation photos, YOLO11n matched 89 of 95 plates when limited to one prediction per photo. Allowing multiple detections recovered six more plates and introduced ten false positives. The edge-filtered baseline OCR reader matched 57 of 88 provisional transcriptions. These are development results.
 
 ## Technical review
 
