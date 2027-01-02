@@ -238,6 +238,11 @@ function App() {
     file = useRef(null);
   const [extra, setExtra] = useState(true);
   const [expanded, setExpanded] = useState(false);
+  const viewport = useRef(null);
+  React.useEffect(() => {
+    const panel = viewport.current;
+    if (panel) panel.scrollLeft = expanded ? (panel.scrollWidth - panel.clientWidth) / 2 : 0;
+  }, [expanded]);
   const menu = useRef(null);
   React.useEffect(() => {
     function dismiss(event) {
@@ -400,6 +405,7 @@ function App() {
     className: "row"
   }, /*#__PURE__*/React.createElement("h2", null, current ? current.name + ' · ' + current.country : 'Your photo'), /*#__PURE__*/React.createElement("button", {
     className: "zoom",
+    disabled: !r,
     "aria-pressed": expanded,
     onClick: () => setExpanded(!expanded)
   }, expanded ? 'Restore view' : 'Expand photo')), /*#__PURE__*/React.createElement("div", {
@@ -411,7 +417,13 @@ function App() {
     disabled: !r,
     "aria-pressed": stage === i,
     onClick: () => setStage(i)
-  }, name))), /*#__PURE__*/React.createElement("strong", null, stage === 2 ? 'OpenCV' : stage === 1 ? 'Preprocessing' : detectors[model])), r ? /*#__PURE__*/React.createElement("svg", {
+  }, name))), /*#__PURE__*/React.createElement("strong", null, stage === 2 ? 'OpenCV' : stage === 1 ? 'Preprocessing' : detectors[model])), /*#__PURE__*/React.createElement("div", {
+    className: "viewport",
+    ref: viewport,
+    tabIndex: expanded ? 0 : undefined,
+    role: "region",
+    "aria-label": "Vehicle preview"
+  }, r ? /*#__PURE__*/React.createElement("svg", {
     viewBox: '0 0 ' + r.width + ' ' + r.height,
     role: "img",
     "aria-label": "Vehicle and plate detection"
@@ -455,7 +467,9 @@ function App() {
     className: "drop",
     disabled: busy,
     onClick: choose
-  }, "Drop a vehicle photo here"), /*#__PURE__*/React.createElement("p", {
+  }, "Drop a vehicle photo here")), expanded && /*#__PURE__*/React.createElement("small", {
+    className: "pan"
+  }, "Swipe or use the arrow keys to inspect the enlarged photo."), /*#__PURE__*/React.createElement("p", {
     role: "status"
   }, busy ? 'Running detection and OCR…' : !r ? 'JPEG or PNG up to 10 MiB' : stage === 2 ? 'Canny edges feed the classical contour detector only.' : stage === 1 ? 'Grayscale preserves contrast for character extraction.' : !boxes.length ? comparison ? 'Dashed amber shows the comparison only. No YOLO11n plate detected.' : 'No plate detected.' : model === 2 ? 'The green rectangle shows the plate used for OCR.' : comparison ? 'Green shows the YOLO11n plate. Dashed amber shows the ' + det?.model + ' prediction.' : det?.model + ' found no box. Green shows the YOLO11n plate.')), r ? /*#__PURE__*/React.createElement(Review, {
     key: scene,

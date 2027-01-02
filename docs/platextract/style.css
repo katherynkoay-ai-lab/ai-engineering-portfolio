@@ -58,10 +58,12 @@ section+section{margin-top:16px}
 .zoom{color:var(--rust);background:var(--soft)}
 .tools strong{font:600 12px monospace;color:var(--muted)}
 svg,img{display:block;width:100%;border-radius:9px}
-.viewer>svg,.photo{max-height:62vh;object-fit:contain}
-.viewer>svg rect{filter:drop-shadow(0 0 1px black)}
+.viewport{overflow:auto;border-radius:9px}
+.pan{display:none}
+.viewport>svg,.photo{max-height:62vh;object-fit:contain}
+.viewport>svg rect{filter:drop-shadow(0 0 1px black)}
 .expanded{grid-template-columns:1fr}
-.expanded .viewer>svg{max-height:80vh}
+.expanded .viewport>svg{max-height:80vh}
 .expanded .review{max-width:600px;margin-inline:auto}
 .viewer p{margin:13px 0 0;font-size:13px}
 .drop{width:100%;min-height:180px;border:2px dashed #a49d96}
@@ -129,9 +131,10 @@ footer,footer p,footer summary{font-size:13px}
  section{padding:15px}
  .tools{margin:10px 0}
  .stages button,.zoom,.reset-reading{min-height:40px}
- .viewer>svg{max-height:46vh}
+ .viewport>svg{max-height:46vh}
  .review>details>summary{padding:6px 0}
- .workspace.expanded .viewer>svg{max-height:85vh}
+ .workspace.expanded .viewport>svg{width:185%;max-height:none}
+ .pan{display:block;margin-top:8px;font-size:13px}
  header{margin-bottom:16px}
  .three section{margin:0}
 }
