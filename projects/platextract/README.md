@@ -6,6 +6,10 @@ PlateXtract uses YOLO11n to locate number plates and compares text from Tesserac
 
 **[Try PlateXtract](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/platextract/)** · [Portfolio](../../README.md)
 
+[![PlateXtract dashboard showing the Malaysian taxi, YOLO11n detection box, enlarged plate and editable transcription](https://github.com/user-attachments/assets/576c269a-0cca-401c-a35f-e7af26cb1026)](https://katherynkoay-ai-lab.github.io/ai-engineering-portfolio/platextract/)
+
+[Photo credits and licences](https://github.com/katherynkoay-ai-lab/ai-engineering-portfolio/blob/main/projects/platextract/review.md) · Cropped and resized images by EurovisionNim and Unisouth (CC BY-SA 3.0) and Jeremy (CC BY 2.0, simulated blur).
+
 ## Try the review workflow
 
 1. Select **Blurred view** and use **Zoom crop** to inspect the Australian plate. The detection score describes how confidently the model located the plate. It cannot tell you whether the characters are correct.
